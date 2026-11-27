@@ -1,0 +1,700 @@
+{
+ "branding/logo-casamancaise.webp": {
+  "source": "Ressources Originales/logo-casamancaise.png",
+  "bytes": 45544,
+  "width": 640,
+  "height": 647
+ },
+ "branding/logo-casamancaise-signature.webp": {
+  "source": "Ressources Originales/logo-vert.png",
+  "bytes": 21372,
+  "width": 381,
+  "height": 396
+ },
+ "branding/logo-sodeca.webp": {
+  "source": "Ressources Originales/logo-sodeca.png",
+  "bytes": 17348,
+  "width": 600,
+  "height": 106
+ },
+ "branding/sodeca-mise-en-bouteille.webp": {
+  "source": "Ressources Originales/sodeca.png",
+  "bytes": 6252,
+  "width": 290,
+  "height": 67
+ },
+ "branding/le-jus-logo.webp": {
+  "source": "Ressources Originales/le-jus-anim-color.gif",
+  "bytes": 17290,
+  "width": 500,
+  "height": 356,
+  "note": "Fond blanc rendu transparent"
+ },
+ "branding/naturelle-comme-jaime.webp": {
+  "source": "Ressources Originales/ELEMENTS_CASAMANCAISE.png",
+  "bytes": 199176,
+  "width": 1400,
+  "height": 986,
+  "note": "Signature de marque issue de la charte graphique"
+ },
+ "branding/canopee.webp": {
+  "source": "Ressources Originales/footer.png",
+  "bytes": 20850,
+  "width": 1323,
+  "height": 260,
+  "note": "Silhouette de palmiers (bandeau de la charte)"
+ },
+ "products/eau-1-5l.webp": {
+  "source": "produits-transparents/eau-15L-cadrage-original-detoure.png",
+  "bytes": 91552,
+  "width": 335,
+  "height": 987,
+  "note": "1,5 L (le nom de fichier source « 15L » désigne la 1,5 L)"
+ },
+ "products/eau-1-5l-swoosh.webp": {
+  "source": "produits-transparents/bouteille.png",
+  "bytes": 59444,
+  "width": 393,
+  "height": 615
+ },
+ "products/eau-10l.webp": {
+  "source": "produits-transparents/eau-10L-cadrage-original-detoure.png",
+  "bytes": 118346,
+  "width": 511,
+  "height": 991
+ },
+ "products/gazeuse-750ml.webp": {
+  "source": "produits-transparents/eau-gazeuse-750ml-detouree.png",
+  "bytes": 91984,
+  "width": 232,
+  "height": 917
+ },
+ "products/jus-ananas.webp": {
+  "source": "produits-transparents/pack-ananas.png",
+  "bytes": 143332,
+  "width": 363,
+  "height": 1079
+ },
+ "products/jus-ditax.webp": {
+  "source": "produits-transparents/pack-ditax.png",
+  "bytes": 137392,
+  "width": 363,
+  "height": 1079
+ },
+ "products/jus-maad-mangue.webp": {
+  "source": "produits-transparents/pack-maad-mangue.png",
+  "bytes": 136354,
+  "width": 365,
+  "height": 1081
+ },
+ "products/jus-orange.webp": {
+  "source": "produits-transparents/pack-orange.png",
+  "bytes": 156328,
+  "width": 355,
+  "height": 1079
+ },
+ "products/jus-tropical.webp": {
+  "source": "produits-transparents/pack-tropical.png",
+  "bytes": 132996,
+  "width": 363,
+  "height": 1079
+ },
+ "products/jus-mangue.webp": {
+  "source": "produits-transparents/BRIQUE-MANGUE-1.png",
+  "bytes": 113116,
+  "width": 375,
+  "height": 1100
+ },
+ "products/jus-bissap-menthe-photo.webp": {
+  "source": "Ressources Originales/jus-bissap.jpg",
+  "bytes": 15744,
+  "width": 447,
+  "height": 447,
+  "note": "Photo basse définition sur fond blanc : ne pas utiliser en grand format"
+ },
+ "products/jus-bouye-gingembre-photo.webp": {
+  "source": "Ressources Originales/jus-bouille.jpg",
+  "bytes": 49730,
+  "width": 325,
+  "height": 650,
+  "note": "Recadrage incomplet de la brique : ne pas présenter comme produit entier"
+ },
+ "products/gamme-eau.webp": {
+  "source": "Ressources Originales/gamme-EAU-redi.png",
+  "bytes": 94534,
+  "width": 1000,
+  "height": 1000
+ },
+ "products/gamme-jus.webp": {
+  "source": "produits-transparents/Sans-titre-1.png",
+  "bytes": 249052,
+  "width": 1800,
+  "height": 850
+ },
+ "products/pack-gazeuse.webp": {
+  "source": "Ressources Originales/pack-de-casamancaise-gazeuse.jpg",
+  "bytes": 28202,
+  "width": 450,
+  "height": 450
+ },
+ "flavours/maad-mangue.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 117992,
+  "width": 1120,
+  "height": 1080,
+  "note": "Composition officielle à t=4.4s, recadrée sans le texte"
+ },
+ "flavours/maad-mangue-sm.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 46114,
+  "width": 560,
+  "height": 540,
+  "note": "Variante mobile"
+ },
+ "flavours/bissap-menthe.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 114026,
+  "width": 1120,
+  "height": 1080,
+  "note": "Composition officielle à t=6.4s, recadrée sans le texte"
+ },
+ "flavours/bissap-menthe-sm.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 43042,
+  "width": 560,
+  "height": 540,
+  "note": "Variante mobile"
+ },
+ "flavours/ditax.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 115526,
+  "width": 1120,
+  "height": 1080,
+  "note": "Composition officielle à t=8.4s, recadrée sans le texte"
+ },
+ "flavours/ditax-sm.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 44826,
+  "width": 560,
+  "height": 540,
+  "note": "Variante mobile"
+ },
+ "flavours/orange.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 120456,
+  "width": 1120,
+  "height": 1080,
+  "note": "Composition officielle à t=9.9s, recadrée sans le texte"
+ },
+ "flavours/orange-sm.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 45764,
+  "width": 560,
+  "height": 540,
+  "note": "Variante mobile"
+ },
+ "flavours/bouye-gingembre.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 110958,
+  "width": 1120,
+  "height": 1080,
+  "note": "Composition officielle à t=11.4s, recadrée sans le texte"
+ },
+ "flavours/bouye-gingembre-sm.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 41638,
+  "width": 560,
+  "height": 540,
+  "note": "Variante mobile"
+ },
+ "flavours/ananas.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 119776,
+  "width": 1120,
+  "height": 1080,
+  "note": "Composition officielle à t=12.9s, recadrée sans le texte"
+ },
+ "flavours/ananas-sm.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 45512,
+  "width": 560,
+  "height": 540,
+  "note": "Variante mobile"
+ },
+ "flavours/tropical.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 111736,
+  "width": 1120,
+  "height": 1080,
+  "note": "Composition officielle à t=14.4s, recadrée sans le texte"
+ },
+ "flavours/tropical-sm.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 42980,
+  "width": 560,
+  "height": 540,
+  "note": "Variante mobile"
+ },
+ "flavours/tey-mu-neex.webp": {
+  "source": "Ressources Originales/video/vide╠uo-anim-produit-1.mp4",
+  "bytes": 175062,
+  "width": 1920,
+  "height": 1080,
+  "note": "Plan final de gamme « Tey mu neex »"
+ },
+ "sprites/deco-a.webp": {
+  "source": "produits-transparents/Sans-titre-2-1.png",
+  "bytes": 11094,
+  "width": 230,
+  "height": 248,
+  "note": "Élément décoratif extrait du visuel de marque"
+ },
+ "sprites/deco-b.webp": {
+  "source": "produits-transparents/Sans-titre-2-1.png",
+  "bytes": 6058,
+  "width": 191,
+  "height": 130,
+  "note": "Élément décoratif extrait du visuel de marque"
+ },
+ "sprites/deco-c.webp": {
+  "source": "produits-transparents/Sans-titre-2-1.png",
+  "bytes": 5834,
+  "width": 189,
+  "height": 129,
+  "note": "Élément décoratif extrait du visuel de marque"
+ },
+ "sprites/deco-d.webp": {
+  "source": "produits-transparents/Sans-titre-2-1.png",
+  "bytes": 8124,
+  "width": 152,
+  "height": 150,
+  "note": "Élément décoratif extrait du visuel de marque"
+ },
+ "images/casamance/ponton.webp": {
+  "source": "Ressources Originales/histoire/image2.jpg",
+  "bytes": 84176,
+  "width": 1300,
+  "height": 676
+ },
+ "images/casamance/ponton-trait.webp": {
+  "source": "Ressources Originales/histoire/home.jpg",
+  "bytes": 116492,
+  "width": 1300,
+  "height": 598
+ },
+ "images/casamance/palmier.webp": {
+  "source": "Ressources Originales/histoire/image1.jpg",
+  "bytes": 77556,
+  "width": 1300,
+  "height": 676
+ },
+ "images/casamance/regard.webp": {
+  "source": "Ressources Originales/histoire/image3.jpg",
+  "bytes": 52656,
+  "width": 1300,
+  "height": 676
+ },
+ "images/casamance/champs.webp": {
+  "source": "Ressources Originales/histoire/image4.jpg",
+  "bytes": 104838,
+  "width": 1300,
+  "height": 676
+ },
+ "images/casamance/case.webp": {
+  "source": "Ressources Originales/histoire/image6.jpg",
+  "bytes": 66806,
+  "width": 1300,
+  "height": 676
+ },
+ "images/casamance/fromager.webp": {
+  "source": "Ressources Originales/histoire/image7.jpg",
+  "bytes": 65844,
+  "width": 1300,
+  "height": 676
+ },
+ "images/casamance/ciel.webp": {
+  "source": "Ressources Originales/histoire/New-Project.jpg",
+  "bytes": 15054,
+  "width": 1300,
+  "height": 630
+ },
+ "images/casamance/chemin-ecole.webp": {
+  "source": "Ressources Originales/histoire/Capture-decran-2023-06-06-a-19.09.37-1.jpg",
+  "bytes": 105772,
+  "width": 2000,
+  "height": 851
+ },
+ "images/casamance/lumiere.webp": {
+  "source": "Ressources Originales/histoire/Capture-decran-2023-06-06-a-19.51.02-1-1.jpg",
+  "bytes": 51520,
+  "width": 2000,
+  "height": 842
+ },
+ "images/casamance/palmier-jaune.webp": {
+  "source": "Ressources Originales/histoire/Capture-decran-2023-06-06-a-20.33.38-1-1-1.jpg",
+  "bytes": 123518,
+  "width": 2000,
+  "height": 841
+ },
+ "images/casamance/goutte.webp": {
+  "source": "Ressources Originales/histoire/Capture-decran-2023-06-06-a-20.38.20-1-1-scaled.jpg",
+  "bytes": 41668,
+  "width": 2000,
+  "height": 844
+ },
+ "images/sodeca/usine.webp": {
+  "source": "Ressources Originales/images-usine.jpg",
+  "bytes": 37314,
+  "width": 547,
+  "height": 365
+ },
+ "images/sodeca/cultivateur.webp": {
+  "source": "Ressources Originales/cultivateur.png",
+  "bytes": 54496,
+  "width": 490,
+  "height": 691
+ },
+ "images/sodeca/engagement-humain.webp": {
+  "source": "Ressources Originales/engagement-humain.png",
+  "bytes": 29876,
+  "width": 490,
+  "height": 691
+ },
+ "images/campagnes/dooleel-sunu-baykat-yi.webp": {
+  "source": "Ressources Originales/casa-1.png",
+  "bytes": 36736,
+  "width": 1800,
+  "height": 848
+ },
+ "images/campagnes/ndoxu-reewmi.webp": {
+  "source": "Ressources Originales/dundu-rewmi.png",
+  "bytes": 74556,
+  "width": 1640,
+  "height": 856
+ },
+ "images/campagnes/gazeuse-petillante.webp": {
+  "source": "Ressources Originales/images.jpg",
+  "bytes": 22218,
+  "width": 447,
+  "height": 447
+ },
+ "images/campagnes/gazeuse-terrasse.webp": {
+  "source": "Ressources Originales/dGtRVL31_N6M7xle.jpg",
+  "bytes": 109274,
+  "width": 675,
+  "height": 1200
+ },
+ "images/campagnes/eau-1-5l.webp": {
+  "source": "Ressources Originales/15L.png",
+  "bytes": 137986,
+  "width": 1080,
+  "height": 1080
+ },
+ "images/campagnes/eau-10l.webp": {
+  "source": "Ressources Originales/1OL.png",
+  "bytes": 138174,
+  "width": 1080,
+  "height": 1080
+ },
+ "images/campagnes/eau-1l.webp": {
+  "source": "Ressources Originales/Cas-Web-2.1.png",
+  "bytes": 112100,
+  "width": 1080,
+  "height": 1080
+ },
+ "images/campagnes/gazeuse-750ml.webp": {
+  "source": "Ressources Originales/Miniature.jpg",
+  "bytes": 67074,
+  "width": 1080,
+  "height": 1080
+ },
+ "images/rse/don-dalal-jamm.webp": {
+  "source": "Ressources Originales/rse/IMG_2536-2048x1536.webp",
+  "bytes": 207732,
+  "width": 1600,
+  "height": 1200
+ },
+ "images/rse/distribution-eau-hann.webp": {
+  "source": "Ressources Originales/rse/IMG_E6865-1536x2048.jpg",
+  "bytes": 147142,
+  "width": 1200,
+  "height": 1600
+ },
+ "images/rse/afterwork.webp": {
+  "source": "Ressources Originales/rse/IMG-20260828-WA0076.webp",
+  "bytes": 100144,
+  "width": 810,
+  "height": 1080
+ },
+ "images/rse/gare-routiere.webp": {
+  "source": "Ressources Originales/rse/mise-enavant.webp",
+  "bytes": 96432,
+  "width": 1080,
+  "height": 810
+ },
+ "images/rse/saint-valentin.webp": {
+  "source": "Ressources Originales/rse/st-val-1-1.jpg",
+  "bytes": 225430,
+  "width": 1080,
+  "height": 810
+ },
+ "images/rse/visite-uasz.webp": {
+  "source": "Ressources Originales/rse/visite-etudiant-assane-seck-2.jpg",
+  "bytes": 129448,
+  "width": 1080,
+  "height": 810
+ },
+ "images/rse/tri-des-dechets.webp": {
+  "source": "Ressources Originales/rse/Image1.jpg",
+  "bytes": 18810,
+  "width": 593,
+  "height": 461
+ },
+ "images/rse/partenariat-diembering.webp": {
+  "source": "Ressources Originales/rse/bandeau-article.png",
+  "bytes": 33368,
+  "width": 1024,
+  "height": 450
+ },
+ "images/rse/ndogou-personnel.webp": {
+  "source": "Ressources Originales/rse/Capture-decran-2026-05-23-143045.png",
+  "bytes": 26032,
+  "width": 476,
+  "height": 616
+ },
+ "images/rse/conference.webp": {
+  "source": "Ressources Originales/rse/5-1.jpeg",
+  "bytes": 74418,
+  "width": 1080,
+  "height": 607
+ },
+ "images/textures/palmes.webp": {
+  "source": "Ressources Originales/300mL-E280A2-1080x1080-1-1_173_layer.jpeg",
+  "bytes": 302994,
+  "width": 1080,
+  "height": 1080,
+  "note": "Alpha calculé depuis la luminance (fond noir supprimé)"
+ },
+ "partners/generation-foot.webp": {
+  "source": "Ressources Originales/LOGO-AGF.png",
+  "bytes": 16060,
+  "width": 240,
+  "height": 297
+ },
+ "partners/casa-sports.webp": {
+  "source": "Ressources Originales/LOGO-CASASPORTS.png",
+  "bytes": 21590,
+  "width": 240,
+  "height": 327
+ },
+ "partners/fsjda.webp": {
+  "source": "Ressources Originales/LOGO-FSJDA.png",
+  "bytes": 6062,
+  "width": 240,
+  "height": 240
+ },
+ "partners/fsvb.webp": {
+  "source": "Ressources Originales/LOGO-FSVB.png",
+  "bytes": 8454,
+  "width": 240,
+  "height": 240
+ },
+ "partners/ucad.webp": {
+  "source": "Ressources Originales/LOGO-SUCADD.png",
+  "bytes": 19872,
+  "width": 240,
+  "height": 237
+ },
+ "partners/uadb.webp": {
+  "source": "Ressources Originales/LOGO-UADB.png",
+  "bytes": 20028,
+  "width": 240,
+  "height": 240
+ },
+ "partners/uasz.webp": {
+  "source": "Ressources Originales/LOGO-UAS.png",
+  "bytes": 16316,
+  "width": 240,
+  "height": 240
+ },
+ "partners/aventuriers-du-saloum.webp": {
+  "source": "Ressources Originales/Logo-aventuriers-du-saloum.png",
+  "bytes": 9232,
+  "width": 240,
+  "height": 156
+ },
+ "partners/visit-senegal.webp": {
+  "source": "Ressources Originales/logo_visitsenegalVIDE.png",
+  "bytes": 16498,
+  "width": 240,
+  "height": 142
+ },
+ "partners/keur-madior.webp": {
+  "source": "Ressources Originales/VYDX_Ssw_400x400-300x300.jpg",
+  "bytes": 7170,
+  "width": 240,
+  "height": 240
+ },
+ "videos/formats/eau-330ml.mp4": {
+  "source": "Ressources Originales/video/300mL-•-1080x1080-1-1.mp4",
+  "bytes": 910396,
+  "note": "Fichier nommé 300 mL ; l'étiquette et le titre affichent 330 ml (contradiction documentée)"
+ },
+ "videos/formats/eau-330ml-poster.webp": {
+  "source": "Ressources Originales/video/300mL-•-1080x1080-1-1.mp4",
+  "bytes": 60762,
+  "width": 720,
+  "height": 720,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/formats/eau-500ml.mp4": {
+  "source": "Ressources Originales/video/600mL-•-1080x1080-1-1.mp4",
+  "bytes": 864381,
+  "note": "Fichier nommé 600 mL ; l'étiquette et le titre affichent 500 ml (contradiction documentée)"
+ },
+ "videos/formats/eau-500ml-poster.webp": {
+  "source": "Ressources Originales/video/600mL-•-1080x1080-1-1.mp4",
+  "bytes": 60576,
+  "width": 720,
+  "height": 720,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/formats/eau-1l.mp4": {
+  "source": "Ressources Originales/video/1L-1080x1080-min-1.mp4",
+  "bytes": 815871
+ },
+ "videos/formats/eau-1l-poster.webp": {
+  "source": "Ressources Originales/video/1L-1080x1080-min-1.mp4",
+  "bytes": 53160,
+  "width": 720,
+  "height": 720,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/formats/eau-1-5l.mp4": {
+  "source": "Ressources Originales/video/15L-1080x1080-min-1.mp4",
+  "bytes": 974171,
+  "note": "« 15L » = 1,5 L"
+ },
+ "videos/formats/eau-1-5l-poster.webp": {
+  "source": "Ressources Originales/video/15L-1080x1080-min-1.mp4",
+  "bytes": 62662,
+  "width": 720,
+  "height": 720,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/formats/eau-10l.mp4": {
+  "source": "Ressources Originales/video/10L-1080x1080-min-1.mp4",
+  "bytes": 453521
+ },
+ "videos/formats/eau-10l-poster.webp": {
+  "source": "Ressources Originales/video/10L-1080x1080-min-1.mp4",
+  "bytes": 60460,
+  "width": 720,
+  "height": 720,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/gazeuse-bulles.mp4": {
+  "source": "Ressources Originales/video/ANIM-GAZEUSE-1080.mp4",
+  "bytes": 376992,
+  "note": "Plan de bulles, avant l'apparition du texte"
+ },
+ "videos/gazeuse-bulles-poster.webp": {
+  "source": "Ressources Originales/video/ANIM-GAZEUSE-1080.mp4",
+  "bytes": 25504,
+  "width": 720,
+  "height": 720,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/gazeuse-versee.mp4": {
+  "source": "Ressources Originales/video/ANIM-GAZEUSE-1080.mp4",
+  "bytes": 503850,
+  "note": "Plan du service dans le verre"
+ },
+ "videos/gazeuse-versee-poster.webp": {
+  "source": "Ressources Originales/video/ANIM-GAZEUSE-1080.mp4",
+  "bytes": 19058,
+  "width": 720,
+  "height": 720,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/gazeuse-film.mp4": {
+  "source": "Ressources Originales/video/ANIM-GAZEUSE-1080.mp4",
+  "bytes": 3221484,
+  "note": "Film complet avec bande son"
+ },
+ "videos/gazeuse-film-poster.webp": {
+  "source": "Ressources Originales/video/ANIM-GAZEUSE-1080.mp4",
+  "bytes": 9936,
+  "width": 720,
+  "height": 720,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/jus-vergers.mp4": {
+  "source": "Ressources Originales/video/CASAMANCAISE-LE-JUS-4K-2MN-2-1.mp4",
+  "bytes": 2894279,
+  "note": "Source 852×480 malgré le nom « 4K »"
+ },
+ "videos/jus-vergers-poster.webp": {
+  "source": "Ressources Originales/video/CASAMANCAISE-LE-JUS-4K-2MN-2-1.mp4",
+  "bytes": 31664,
+  "width": 852,
+  "height": 480,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/jus-fete.mp4": {
+  "source": "Ressources Originales/video/CASAMANCAISE-LE-JUS-4K-2MN-2-1.mp4",
+  "bytes": 3572762
+ },
+ "videos/jus-fete-poster.webp": {
+  "source": "Ressources Originales/video/CASAMANCAISE-LE-JUS-4K-2MN-2-1.mp4",
+  "bytes": 29656,
+  "width": 852,
+  "height": 480,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "videos/jus-film.mp4": {
+  "source": "Ressources Originales/video/CASAMANCAISE-LE-JUS-4K-2MN-2-1.mp4",
+  "bytes": 14679220,
+  "note": "Film complet 1 min 59"
+ },
+ "videos/jus-film-poster.webp": {
+  "source": "Ressources Originales/video/CASAMANCAISE-LE-JUS-4K-2MN-2-1.mp4",
+  "bytes": 6756,
+  "width": 852,
+  "height": 480,
+  "note": "Dernière image de la vidéo, utilisée comme poster / fallback"
+ },
+ "sequences/eau-1l": {
+  "source": "Ressources Originales/video/1L-1080x1080-min-1.mp4",
+  "count": 72,
+  "variants": {
+   "desktop": {
+    "size": 900,
+    "count": 72,
+    "bytes": 3799692
+   },
+   "mobile": {
+    "size": 560,
+    "count": 36,
+    "bytes": 949612
+   }
+  }
+ },
+ "sequences/jus-verse": {
+  "source": "Ressources Originales/pack-et-verre.gif",
+  "variants": {
+   "desktop": {
+    "count": 56,
+    "width": 820,
+    "height": 826,
+    "bytes": 3066220
+   },
+   "mobile": {
+    "count": 28,
+    "width": 480,
+    "height": 483,
+    "bytes": 719924
+   }
+  }
+ }
+}

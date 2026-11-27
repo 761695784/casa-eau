@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Casamançaise — expérience immersive (concept non officiel)
 
-## Getting Started
+Proposition de refonte conçue par **Majeli Connect**. Ce projet n'est ni commandé ni validé par la SODECA.
 
-First, run the development server:
+## Lancer le projet
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Si la page s'affiche sans styles en développement (polices système, mise en page brute) : arrêter `npm run dev`, supprimer le dossier `.next/`, relancer. Turbopack peut servir une ancienne version de `app/globals.css` en cache.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Protection de la démonstration en ligne : définir `DEMO_USER` et `DEMO_PASSWORD` (Basic Auth via `proxy.ts`). Le site est en `noindex` tant que `DEMO_MODE` vaut `true` dans `lib/seo/metadata.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contenu
+- Accueil immersif (scènes A01 → A11), univers Eau minérale, Eau gazeuse et Le Jus, 5 fiches eau et 8 fiches saveurs.
+- Groupe (histoire, savoir-faire, La voix de l'eau, QHSE), engagements RSE et actualités filtrables (56 articles, liens vers les originaux), témoignages, médiathèque, carrières, espace professionnel, contact, pages légales.
+- Produits en 3D construits uniquement à partir des vrais détourages, avec repli photo.
+- Formulaires de démonstration : aucune donnée n'est transmise.
 
-## Learn More
+## Documentation
+- `CLAUDE.md` — règles permanentes du projet
+- `docs/source-audit.md` — audit du site officiel, contradictions, contenus manquants, redirections
+- `docs/assets-inventory.md` — inventaire des ressources et méthodes d'intégration
+- `docs/creative-direction.md` — direction artistique et système d'animation
+- `docs/site-architecture.md` — arborescence et navigation
+- `docs/implementation-plan.md` — phases, répartition des skills, résultats de contrôle
 
-To learn more about Next.js, take a look at the following resources:
+## Ressources
+Les originaux restent dans `CASAMANCAISE/` (non versionné). Les copies optimisées de `public/assets/` se régénèrent avec :
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+python3 scripts/optimize-assets.py CASAMANCAISE public/assets
+```

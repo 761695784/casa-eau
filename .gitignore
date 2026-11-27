@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Ressources brutes de marque (non versionnées)
+/CASAMANCAISE

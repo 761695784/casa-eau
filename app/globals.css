@@ -1,26 +1,291 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Design tokens — dérivés des logos, emballages et campagnes fournis.
+   Proposition de travail, pas une charte officielle.
+------------------------------------------------------------------- */
+@theme {
+  --color-foret: #05391d;
+  --color-foret-900: #03240f;
+  --color-casa: #066730;
+  --color-feuille: #62a847;
+  --color-ciel: #c9e1f2;
+  --color-soleil: #ffc600;
+  --color-ecume: #f3f8f5;
+  --color-menthe: #d3ebdd;
+  --color-verre: #2d5646;
+  --color-bulle: #9ed1b6;
+
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-scene: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: clamp(20px, 5vw, 72px);
+  --header-h: 72px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+/* ------------------------------------------------------------------
+   Socle (skill mobile-native : tap highlight, overscroll, zoom inputs)
+------------------------------------------------------------------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-ecume);
+  color: var(--color-foret);
+  scroll-behavior: auto;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+html.is-locked {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-soleil);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-soleil);
+  color: var(--color-foret);
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+}
+
+@layer components {
+/* ------------------------------------------------------------------
+   Typographie — une seule famille, trois réglages
+------------------------------------------------------------------- */
+.t-display {
+  font-weight: 800;
+  font-variation-settings: "opsz" 96, "wdth" 75;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.t-title,
+.legal h2 {
+  font-weight: 720;
+  font-variation-settings: "opsz" 72, "wdth" 82;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.t-lead {
+  font-weight: 420;
+  font-variation-settings: "opsz" 24, "wdth" 96;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.t-small {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variation-settings: "opsz" 12, "wdth" 100;
+}
+
+/* Tailles fluides (échelle quarte, plafonnées pour le mobile) */
+.fs-hero { font-size: clamp(3.25rem, 11vw, 10.5rem); }
+.fs-1 { font-size: clamp(2.6rem, 7vw, 6.6rem); }
+.fs-2 { font-size: clamp(2.1rem, 4.6vw, 4.4rem); }
+.fs-3 { font-size: clamp(1.6rem, 2.8vw, 2.5rem); }
+.fs-lead { font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+
+/* ------------------------------------------------------------------
+   Mise en page
+------------------------------------------------------------------- */
+.shell {
+  padding-inline: var(--gutter);
+}
+
+.scene {
+  position: relative;
+  min-height: 100svh;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Liens et boutons — intention graphique : soulignement « trait d'or »
+------------------------------------------------------------------- */
+.link-stroke {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  font-weight: 650;
+  font-variation-settings: "opsz" 18, "wdth" 92;
+}
+.link-stroke::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-soleil);
+  transform-origin: left;
+  transform: scaleX(0.35);
+  transition: transform 450ms var(--ease-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-stroke:hover::after,
+  header .link-stroke:hover::after {
+    transform: scaleX(1);
+  }
+}
+.link-stroke:focus-visible::after,
+.link-stroke[aria-current="page"]::after,
+.link-stroke[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+/* Dans la barre de navigation, le trait n'apparaît qu'au survol ou sur la page active. */
+header .link-stroke::after {
+  transform: scaleX(0);
+  bottom: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0 1.6rem 0 1.4rem;
+  font-weight: 680;
+  font-variation-settings: "opsz" 18, "wdth" 90;
+  /* Forme de cartouche irrégulière, en écho au bloc du logotype */
+  border-radius: 14px 26px 16px 24px / 20px 14px 24px 16px;
+  transition:
+    transform 160ms var(--ease-expo),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: var(--color-casa);
+  color: var(--color-ecume);
+}
+.btn-sun {
+  background: var(--color-soleil);
+  color: var(--color-foret);
+}
+.btn-ghost {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--color-foret); }
+  .btn-sun:hover { background: #ffd43d; }
+  .btn-ghost:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+}
+
+/* ------------------------------------------------------------------
+   Marquee partenaires (CSS : continue même si le thread principal est occupé)
+------------------------------------------------------------------- */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-cue-line {
+  animation: cue 2.4s var(--ease-scene) infinite;
+}
+
+}
+
+/* ------------------------------------------------------------------
+   Mouvement réduit : tout est lisible, rien ne bouge
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track { animation: none; }
+}
+
+/* La canopée du pied de page déborde au-dessus de la dernière section :
+   on lui réserve sa hauteur pour qu'elle ne recouvre jamais de contenu. */
+#contenu > :last-child {
+  padding-bottom: calc(clamp(64px, 10vh, 120px) + clamp(48px, 9vw, 130px));
 }
