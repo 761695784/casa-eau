@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { DemoNotice } from "@/components/layout/DemoNotice";
 import { siteMetadata } from "@/lib/seo/metadata";
+import { AnnouncementBar, PublicChrome } from "@/components/layout/PublicChrome";
 
 const bricolage = localFont({
   src: "./fonts/BricolageGrotesque-Variable-latin.woff2",
@@ -28,11 +29,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={bricolage.variable}>
       <body>
-        <SmoothScroll />
-        <SiteHeader />
+        <PublicChrome>
+          <SmoothScroll />
+          <SiteHeader />
+        </PublicChrome>
         <main id="contenu">{children}</main>
-        <SiteFooter />
-        <DemoNotice />
+        <PublicChrome>
+          <SiteFooter />
+        </PublicChrome>
+        <AnnouncementBar />
+        <PublicChrome>
+          <DemoNotice />
+        </PublicChrome>
       </body>
     </html>
   );

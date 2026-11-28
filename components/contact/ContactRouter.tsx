@@ -128,13 +128,14 @@ export function ContactRouter() {
             <div className="mt-6">
               {p.fields ? (
                 <>
-                  <DemoBadge>Formulaire de démonstration : rien n&apos;est envoyé ni enregistré.</DemoBadge>
+                  <DemoBadge>Formulaire de démonstration : rien n&apos;est envoyé ; une copie reste dans ce navigateur pour l&apos;admin de démonstration.</DemoBadge>
                   <div className="mt-6">
                     <DemoForm
                       fields={p.fields}
                       submitLabel="Envoyer ma demande"
                       successTitle="Demande prête"
                       successText={`Dans la version en ligne, votre demande serait transmise à ${p.to}.`}
+                      inbox={{ source: "contact", subject: `Contact — ${p.label}` }}
                     />
                   </div>
                 </>

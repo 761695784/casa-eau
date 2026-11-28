@@ -27,9 +27,9 @@ export function Gallery({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+      <ul className="columns-2 gap-3 sm:gap-4 lg:columns-3">
         {photos.map((ph, i) => (
-          <li key={ph.src} className="mb-4 break-inside-avoid">
+          <li key={ph.src} className="mb-3 break-inside-avoid sm:mb-4">
             <button type="button" onClick={() => open(i)} className="group block w-full overflow-hidden rounded-[20px_30px_22px_28px]" aria-label={`Agrandir : ${ph.alt}`}>
               <Image src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
             </button>

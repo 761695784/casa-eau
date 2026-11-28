@@ -154,3 +154,8 @@ Mesures après ces changements (même environnement) : Lighthouse mobile accueil
 - **Aucun écran de chargement ni contenu bloquant** : tout le texte est rendu côté serveur et reste visible sans JavaScript. Sans WebGL ou en mouvement réduit : fond en dégradés et photo de la bouteille.
 - Une première version (« Au ras du bolong », avec écran de chargement) a été abandonnée : `HeroWaterStage.tsx` et `HeroPreloader.tsx` ne sont plus utilisés et peuvent être supprimés.
 - **A06 « Au cœur de la Casamance »** (`components/home/SceneCasamance.tsx`) : le travelling horizontal épinglé est remplacé par un anneau 3D (CSS) de six photos de la campagne. Toutes les 3,4 s, l'anneau tourne, la photo suivante vient face au visiteur et sa légende se lève ; la photo active, très floue, colore la section. Glisser, flèches, points (barre de progression), clavier et bouton pause ; lecture suspendue au survol, hors écran et en mouvement réduit.
+
+## 14. Espace d'administration de démonstration (28/11/2026)
+- Écrans : connexion par rôle, tableau de bord, actualités (liste + éditeur en blocs), médiathèque, messages, produits, paramètres.
+- Effets visibles sur le site public pour le navigateur de démonstration : articles publiés / modifiés / supprimés, bandeau d'information, messages issus des formulaires.
+- « Accueil » ajouté dans la navigation.

@@ -6,10 +6,10 @@ export const metadata: Metadata = pageMetadata("Politique de confidentialité", 
 
 export default function Page() {
   return (
-    <LegalPage title="Politique de confidentialité" intro="Cette démonstration ne collecte aucune donnée personnelle.">
+    <LegalPage title="Politique de confidentialité" intro="Cette démonstration ne transmet aucune donnée personnelle.">
       <h2>Formulaires</h2>
       <p>
-        Les formulaires de contact, de candidature et de demande de distribution sont des démonstrations : leur contenu est vérifié dans votre navigateur puis effacé. Rien n&apos;est envoyé à un serveur, transmis à la SODECA ni enregistré.
+        Les formulaires de contact, de candidature et de demande de distribution sont des démonstrations : rien n&apos;est envoyé à un serveur ni transmis à la SODECA. Pour illustrer l&apos;espace d&apos;administration, une copie du message reste dans le stockage local de votre navigateur ; vous pouvez l&apos;effacer à tout moment depuis l&apos;admin de démonstration (Paramètres) ou en vidant les données du site.
       </p>
       <h2>Mesure d&apos;audience et cookies</h2>
       <p>Aucun outil de mesure d&apos;audience, aucun cookie publicitaire et aucun traceur tiers n&apos;est installé.</p>

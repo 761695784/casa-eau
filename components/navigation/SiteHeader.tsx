@@ -132,6 +132,9 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+            <Link href="/" className="link-stroke px-3" aria-current={pathname === "/" ? "page" : undefined} onMouseEnter={() => hoverOpen(false)}>
+              Accueil
+            </Link>
             <button
               ref={megaButtonRef}
               type="button"

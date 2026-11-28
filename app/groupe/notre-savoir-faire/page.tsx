@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CloudRain, Layers, Factory, ShieldCheck, Truck } from "lucide-react";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { SavoirFaireHero } from "@/components/groupe/SavoirFaireHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -19,16 +19,10 @@ const steps = [
 export default function Page() {
   return (
     <>
-      <PageHeader
-        theme="menthe"
-        title="Notre savoir-faire"
-        intro="De la goutte de pluie à la bouteille, une eau qui reste en Casamance jusqu'à sa mise en bouteille."
-        crumbs={[{ label: "Le groupe", href: "/groupe" }, { label: "Notre savoir-faire" }]}
-        image={{ src: "/assets/images/sodeca/engagement-humain.webp", alt: "Un technicien de la SODECA sur le site de production" }}
-      />
-      <section className="bg-ecume py-[clamp(80px,12vh,140px)] text-foret" data-nav-theme="light" aria-labelledby="etapes">
+      <SavoirFaireHero />
+      <section id="etapes-section" className="bg-ecume py-[clamp(80px,12vh,140px)] text-foret" data-nav-theme="light" aria-labelledby="etapes">
         <div className="shell">
-          <h2 id="etapes" className="t-display fs-2">De la source à la bouteille</h2>
+          <h2 id="etapes" className="t-display fs-2 scroll-mt-[calc(var(--header-h)+40px)]">De la source à la bouteille</h2>
           <ol className="mt-12 grid gap-px overflow-hidden rounded-[26px_40px_28px_36px] bg-foret/12 md:grid-cols-5">
             {steps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.06} className="flex flex-col bg-ecume p-7">

@@ -17,12 +17,13 @@ export default function Page() {
       />
       <section className="bg-ecume pb-[clamp(80px,12vh,140px)] text-foret" data-nav-theme="light" aria-label="Formulaire de candidature">
         <div className="shell max-w-[880px]">
-          <DemoBadge>Formulaire de démonstration : rien n&apos;est envoyé ni enregistré. N&apos;y saisissez pas de vraies données personnelles.</DemoBadge>
+          <DemoBadge>Formulaire de démonstration : rien n&apos;est envoyé ; une copie reste dans ce navigateur pour l&apos;admin de démonstration. N&apos;y saisissez pas de vraies données personnelles.</DemoBadge>
           <div className="mt-8">
             <DemoForm
               submitLabel="Envoyer ma candidature"
               successTitle="Candidature prête"
               successText="Dans la version en ligne, votre candidature serait transmise à l'équipe recrutement."
+              inbox={{ source: "candidature", subject: "Candidature spontanée" }}
               fields={[
                 { name: "nom", label: "Nom et prénom", required: true, autoComplete: "name" },
                 { name: "email", label: "Adresse e-mail", type: "email", required: true, autoComplete: "email" },

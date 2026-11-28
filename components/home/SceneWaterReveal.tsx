@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
 import { ImageSequence, type ImageSequenceHandle } from "@/components/immersive/ImageSequence";
 import { ParticleCanvas } from "@/components/immersive/ParticleCanvas";
@@ -47,33 +47,33 @@ export function SceneWaterReveal() {
             seq.current?.setProgress(1);
             return;
           }
-          const lines = gsap.utils.toArray<HTMLElement>(".a02-line");
           const tl = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: {
               trigger: root.current,
               start: "top top",
-              end: desktop ? "+=240%" : "+=180%",
+              end: desktop ? "+=200%" : "+=150%",
               pin: true,
               scrub: 0.5,
               onUpdate: (self) => seq.current?.setProgress(Math.min(1, 0.14 + self.progress / 0.86)),
             },
           });
           tl.fromTo(".a02-stage", { scale: 0.9, opacity: 0.75 }, { scale: 1, opacity: 1, duration: 0.35 }, 0);
-          // Le titre se lève dès l'entrée de la scène : l'écran n'est jamais entièrement noir.
-          gsap.from(".a02-title-line", {
-            yPercent: 110,
-            stagger: 0.08,
-            duration: 1.1,
-            ease: "expo.out",
-            scrollTrigger: { trigger: root.current, start: "top 65%" },
+          tl.to({}, { duration: 0.65 });
+
+          // Tout le texte s'affiche d'un coup à l'entrée de la scène, en une seule chorégraphie :
+          // le titre se lève, puis chaque ligne trace son trait d'or et ses mots remontent de l'eau.
+          const intro = gsap.timeline({
+            defaults: { ease: "expo.out" },
+            scrollTrigger: { trigger: root.current, start: "top 60%", toggleActions: "play none none reverse" },
           });
-          lines.forEach((line, i) => {
-            const at = 0.2 + i * 0.24;
-            tl.fromTo(line, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, at);
-            if (i < lines.length - 1) tl.to(line, { opacity: 0.28, duration: 0.08 }, at + 0.2);
+          intro.from(".a02-title-line", { yPercent: 110, stagger: 0.1, duration: 1.2 }, 0);
+          gsap.utils.toArray<HTMLElement>(".a02-line").forEach((line, i) => {
+            const at = 0.45 + i * 0.28;
+            intro
+              .from(line.querySelector(".a02-dash"), { scaleX: 0, duration: 0.7, ease: "power3.out" }, at)
+              .from(line.querySelectorAll(".a02-word"), { yPercent: 105, opacity: 0, rotate: 4, duration: 0.9, stagger: 0.025 }, at + 0.1);
           });
-          tl.to({}, { duration: 0.15 });
         },
       );
     },
@@ -99,8 +99,16 @@ export function SceneWaterReveal() {
           <ul className="mt-8 grid max-w-[30rem] gap-4 md:mt-10">
             {originFacts.lines.map((line) => (
               <li key={line} className="a02-line t-lead fs-lead flex gap-4">
-                <span aria-hidden className="mt-[0.62em] h-[2px] w-6 shrink-0 bg-soleil" />
-                {line}
+                <span aria-hidden className="a02-dash mt-[0.62em] h-[2px] w-6 shrink-0 origin-left bg-soleil" />
+                <span>
+                  {line.split(" ").map((word, w) => (
+                    <Fragment key={w}>
+                      <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
+                        <span className="a02-word inline-block">{word}</span>
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+                </span>
               </li>
             ))}
           </ul>

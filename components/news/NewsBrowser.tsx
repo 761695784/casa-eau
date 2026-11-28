@@ -4,15 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Images, PlayCircle, Search, X } from "lucide-react";
 import { formatDate } from "@/data/community";
 import type { Article } from "@/data/news";
+import { mergeArticles, publicHref, useAdminState } from "@/lib/admin/store";
 
 const PER_PAGE = 9;
 const tones = ["bg-foret text-ecume", "bg-soleil text-foret", "bg-ciel text-foret", "bg-casa text-ecume", "bg-menthe text-foret"];
 /** Couleur stable par article (pas de hasard au rendu). */
 const cardTone = (slug: string) => tones[[...slug].reduce((n, c) => n + c.charCodeAt(0), 0) % tones.length];
-const href = (a: Article) => (a.category === "RSE" ? `/nos-engagements/${a.slug}` : `/actualites/${a.slug}`);
+const href = (a: Article) => publicHref(a);
 
 interface Props {
   items: Article[];
@@ -23,9 +24,34 @@ interface Props {
   showFeatured?: boolean;
 }
 
+/** Pastilles « Vidéo » et nombre de photos sur les vignettes. */
+function Badges({ a }: { a: Article }) {
+  if (!a.video && !a.gallery?.length) return null;
+  return (
+    <span className="absolute left-4 top-4 flex gap-2">
+      {a.video && (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-foret-900/75 px-3 py-1 text-[0.8rem] font-semibold text-ecume backdrop-blur-sm">
+          <PlayCircle aria-hidden size={14} /> Vidéo
+        </span>
+      )}
+      {!!a.gallery?.length && (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-foret-900/75 px-3 py-1 text-[0.8rem] font-semibold text-ecume backdrop-blur-sm">
+          <Images aria-hidden size={14} /> {a.gallery.length} photo{a.gallery.length > 1 ? "s" : ""}
+        </span>
+      )}
+    </span>
+  );
+}
+
 /** Liste filtrable : recherche, rubrique ou thème, année, pagination. */
-export function NewsBrowser({ items, mode, themes = [], showFeatured = true }: Props) {
+export function NewsBrowser({ items: baseItems, mode, themes = [], showFeatured = true }: Props) {
   const reduce = useReducedMotion();
+  // Articles publiés depuis l'admin de démonstration (ce navigateur) fusionnés avec ceux du site.
+  const admin = useAdminState();
+  const items = useMemo(() => {
+    const merged = mergeArticles(baseItems, admin);
+    return mode === "rse" ? merged.filter((a) => a.category === "RSE") : merged;
+  }, [baseItems, admin, mode]);
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("Tout");
   const [year, setYear] = useState("Toutes");
@@ -153,6 +179,7 @@ export function NewsBrowser({ items, mode, themes = [], showFeatured = true }: P
                   ) : (
                     <span className="absolute inset-0 bg-[url('/assets/images/textures/palmes.webp')] bg-cover opacity-40" />
                   )}
+                  <Badges a={featured} />
                 </span>
                 <span className="flex flex-col justify-end p-8 lg:p-12">
                   <span className="text-[0.95rem] text-ecume/70">
@@ -176,6 +203,7 @@ export function NewsBrowser({ items, mode, themes = [], showFeatured = true }: P
                           <span className="t-display relative text-[clamp(1.5rem,2.1vw,2.1rem)] leading-[0.95]">{a.title}</span>
                         </span>
                       )}
+                      <Badges a={a} />
                     </span>
                     <span className="mt-4 block text-[0.9rem] text-foret/75">
                       {a.theme ?? (a.category === "RSE" ? "RSE" : "Chroniques")} · <time dateTime={a.date}>{formatDate(a.date)}</time>

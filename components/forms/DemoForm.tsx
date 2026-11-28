@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, LoaderCircle, Send } from "lucide-react";
+import { log, now, uid as newId, update, type InboxMessage } from "@/lib/admin/store";
 
 export interface Field {
   name: string;
@@ -22,6 +23,8 @@ interface Props {
   successTitle: string;
   /** Nom de l'action, réutilisé dans le message de confirmation. */
   successText: string;
+  /** Copie locale dans la boîte de réception de l'admin de démonstration (ce navigateur uniquement). */
+  inbox?: { source: InboxMessage["source"]; subject: string };
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -29,9 +32,10 @@ const PHONE = /^[+\d][\d\s().-]{6,}$/;
 
 /**
  * Formulaire de démonstration : validation côté client, état de chargement simulé,
- * confirmation explicite. Aucune donnée n'est transmise ni conservée.
+ * confirmation explicite. Aucune donnée n'est transmise : une copie reste dans ce navigateur,
+ * visible dans la boîte de réception de l'admin de démonstration.
  */
-export function DemoForm({ fields, submitLabel, successTitle, successText }: Props) {
+export function DemoForm({ fields, submitLabel, successTitle, successText, inbox }: Props) {
   const uid = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
@@ -58,7 +62,22 @@ export function DemoForm({ fields, submitLabel, successTitle, successText }: Pro
       return;
     }
     setState("sending");
-    // Démonstration : aucun envoi réseau, aucune conservation.
+    // Démonstration : aucun envoi réseau. Copie locale pour l'admin de démonstration.
+    if (inbox) {
+      const data = new FormData(form);
+      const message: InboxMessage = {
+        id: newId(),
+        source: inbox.source,
+        subject: inbox.subject,
+        fields: fields.map((f) => ({ label: f.label, value: String(data.get(f.name) ?? "").trim() })).filter((f) => f.value),
+        receivedAt: now(),
+        read: false,
+        archived: false,
+      };
+      try {
+        update((st) => log({ ...st, messages: [message, ...st.messages].slice(0, 100) }, `Nouveau message : ${inbox.subject}`));
+      } catch {}
+    }
     window.setTimeout(() => {
       form.reset();
       setState("done");
@@ -83,7 +102,9 @@ export function DemoForm({ fields, submitLabel, successTitle, successText }: Pro
             <p className="t-title mt-5 text-[1.8rem]">{successTitle}</p>
             <p className="mt-3 max-w-[48ch] text-foret/85">{successText}</p>
             <p className="t-small mt-4 text-foret/70">
-              Démonstration : aucune donnée n&apos;a été transmise ni enregistrée.
+              {inbox
+                ? "Démonstration : rien n'a été transmis. Une copie reste dans ce navigateur, visible dans l'admin de démonstration."
+                : "Démonstration : aucune donnée n'a été transmise ni enregistrée."}
             </p>
             <button type="button" onClick={() => setState("idle")} className="link-stroke mt-6">
               Remplir à nouveau

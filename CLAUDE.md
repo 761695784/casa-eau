@@ -67,3 +67,14 @@ Fraîcheur, authenticité, fierté locale, confiance. Détails : `docs/creative-
 - Contenus d'actualité : titre et date tels que publiés, résumé reformulé, lien systématique vers l'article original (aucun texte long reproduit). Données dans `data/news.ts`.
 - Vérifier avant de livrer : `npx eslint`, `npx tsc --noEmit`, `npm run build`, inspection visuelle desktop + mobile.
 - Si les styles semblent absents en développement : arrêter `npm run dev`, supprimer `.next/`, relancer (cache Turbopack d'une ancienne `globals.css`).
+
+## Actualités (28/11/2026)
+- Modèle de contenu prêt pour le back-office : `data/news.ts` (types `Article`, `Block`, `Media`, `Video`), accès via `lib/news/repository.ts` uniquement. Schéma documenté dans `docs/admin-content-model.md`.
+- Textes rédigés pour le concept à partir des articles officiels (faits repris, formulation propre, citations courtes uniquement) ; demandé par Majeli Connect. Ne jamais inventer de chiffres, de noms ou de dates absents de l'article source.
+- Photos d'articles : `public/assets/images/actualites/<slug>/NN.webp`, fournies par Majeli Connect. Vidéos : identifiants YouTube des articles officiels, chargées au clic (youtube-nocookie).
+
+## Admin de démonstration (28/11/2026)
+- `/admin` : simulation sans serveur (localStorage, `lib/admin/store.ts`). Voir `docs/admin-content-model.md`.
+- L'habillage public (en-tête, pied de page, Lenis, mention « concept non officiel ») est masqué sous `/admin` par `PublicChrome` ; la mention reste dans le bandeau de l'admin et l'écran de connexion.
+- Les formulaires du site n'envoient toujours rien ; ils laissent une copie locale pour la boîte « Messages » (texte des avertissements mis à jour).
+- Navigation : lien « Accueil » ajouté (desktop et mobile).

@@ -169,3 +169,10 @@ Série de 23 portraits de collaborateurs (magasinier, promotrice, contrôle qual
 | `/category/chroniques-de-la-sodeca/` | `/actualites` | 301 |
 | `/{slug-article}/` (56 articles) | `/actualites/{slug}` ou `/nos-engagements/{slug}` | 301 (table générée depuis `wp-sitemap-posts-post-1.xml`) |
 | `/contact/` | `/contact` | 301 (slash final) |
+
+## Actualités — contenu des articles (28/11/2026)
+- Source : les 56 articles publiés sur casamancaise.com (catégories « RSE SODECA » et « Chroniques de la SODECA »), lus via l'API publique du site (titre, date, contenu).
+- Textes de la maquette rédigés à partir de ces articles : faits, noms, dates et chiffres repris tels que publiés, formulation propre ; seules de courtes formules de la marque sont citées.
+- Corrections : « Directrice commerciale » (et non « Directeur commercial ») pour le Gamou 2026 et le Mawlid 2023.
+- Photos : fournies par Majeli Connect (dossier « actualité ») pour 10 articles. Attributions à confirmer : la photo du groupe diplômé pour « Prise de parole », la carte « Tout simplement jus » pour « Roadshow Dakar », la répartition des photos du dossier « gamou » entre « SODECA mobilisée pour le Gamou » (audiences) et « Roadshow Gamou » (rue et camion).
+- Vidéos : 19 identifiants YouTube relevés dans les articles officiels.

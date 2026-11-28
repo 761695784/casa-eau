@@ -295,3 +295,92 @@ header .link-stroke::after {
   to { transform: translate3d(-50%, 0, 0); }
 }
 
+
+/* Article : la photo de couverture se pose doucement */
+@keyframes hero-zoom {
+  from { transform: scale(1.08); opacity: 0.6; }
+  to { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[hero-zoom"] { animation: none !important; }
+}
+
+/* ---------- Espace d'administration (démonstration) ---------- */
+@layer components {
+  .adm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0 1rem;
+    border-radius: 12px;
+    font-weight: 650;
+    font-size: 0.95rem;
+    transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+  }
+  .adm-btn:active { transform: scale(0.97); }
+  .adm-btn:disabled { opacity: 0.45; pointer-events: none; }
+  .adm-btn-primary { background: var(--color-casa); color: var(--color-ecume); }
+  .adm-btn-primary:hover { background: var(--color-foret); }
+  .adm-btn-sun { background: var(--color-soleil); color: var(--color-foret); }
+  .adm-btn-sun:hover { background: #ffd43d; }
+  .adm-btn-ghost { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-foret) 22%, transparent); color: var(--color-foret); background: white; }
+  .adm-btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--color-foret); }
+  .adm-input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1.5px solid color-mix(in srgb, var(--color-foret) 18%, transparent);
+    background: white;
+    padding: 0.65rem 0.85rem;
+    color: var(--color-foret);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .adm-input:focus { border-color: var(--color-casa); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-casa) 18%, transparent); }
+}
+
+/* ---------- La voix de l'eau ---------- */
+@keyframes vw-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.vw-bar { transform-origin: center; animation: vw-bar 1.3s ease-in-out infinite; }
+@keyframes vw-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+.vw-rise { animation: vw-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes vw-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.vw-live { animation: vw-live 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .vw-bar, .vw-rise, .vw-live { animation: none; }
+}
+
+/* Notre histoire : le courant du bolong */
+@keyframes hh-flow { to { stroke-dashoffset: -240; } }
+.hh-flow { animation: hh-flow 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hh-flow { animation: none; } }
+
+/* Notre savoir-faire : la goutte parcourt le trajet de l'eau */
+@keyframes sf-drop {
+  0% { top: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  94% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.sf-drop { animation: sf-drop 6s linear infinite; margin-top: -8px; }
+@keyframes sf-step {
+  0%, 20%, 100% { background: var(--color-foret-900); color: var(--color-ecume); border-color: color-mix(in srgb, var(--color-ecume) 20%, transparent); box-shadow: none; }
+  4%, 14% { background: var(--color-soleil); color: var(--color-foret); border-color: var(--color-soleil); box-shadow: 0 0 0 8px rgba(255, 198, 0, 0.18); }
+}
+.sf-step { animation: sf-step 6s linear infinite; }
+@keyframes sf-photo { from { transform: scale(1.1); } to { transform: scale(1); } }
+.sf-photo { animation: sf-photo 3.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-drop, .sf-step, .sf-photo { animation: none; }
+}

@@ -20,12 +20,13 @@ export default function Page() {
       />
       <section className="bg-ecume py-[clamp(56px,9vh,110px)] text-foret" data-nav-theme="light" aria-label="Formulaire distributeur">
         <div className="shell max-w-[880px]">
-          <DemoBadge>Proposition non officielle et formulaire de démonstration : rien n&apos;est envoyé ni enregistré.</DemoBadge>
+          <DemoBadge>Proposition non officielle et formulaire de démonstration : rien n&apos;est envoyé ; une copie reste dans ce navigateur pour l&apos;admin de démonstration.</DemoBadge>
           <div className="mt-8">
             <DemoForm
               submitLabel="Envoyer ma demande"
               successTitle="Demande prête"
               successText="Dans la version en ligne, votre demande serait transmise à la direction commerciale."
+              inbox={{ source: "distributeur", subject: "Demande de distribution" }}
               fields={[
                 { name: "societe", label: "Raison sociale", required: true, autoComplete: "organization" },
                 { name: "contact", label: "Nom du contact", required: true, autoComplete: "name" },

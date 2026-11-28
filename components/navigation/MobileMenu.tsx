@@ -47,6 +47,9 @@ export function MobileMenu({ id, open, onClose }: Props) {
       </div>
 
       <nav aria-label="Navigation mobile" className="shell mt-6 flex-1">
+        <Link href="/" onClick={onClose} className="t-title flex min-h-16 items-center border-b border-ecume/15 text-[2.6rem]">
+          Accueil
+        </Link>
         <details className="group border-b border-ecume/15 py-2" open>
           <summary className="t-title flex min-h-14 cursor-pointer list-none items-center justify-between text-[2.6rem] [&::-webkit-details-marker]:hidden">
             Nos produits
