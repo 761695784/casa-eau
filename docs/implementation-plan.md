@@ -119,3 +119,30 @@ Corrections faites pendant le contrôle : contrastes (fil d'Ariane, légendes, t
 - Films en AV1/WebM en complément du MP4.
 - Contenus à obtenir de la SODECA : composition minérale (E04), offres d'emploi, fiche Mangue, droits de l'image de l'ambassadeur, vidéos de « La voix de l'eau ».
 - Mesures sur l'hébergement de préproduction et sur de vrais smartphones (iOS et Android).
+
+## 10. Retours de Majeli Connect et phase 8 (27/11/2026)
+
+Retours appliqués :
+- **Hero de l'accueil** recentré : signature, bouteille 3D, texte et boutons au centre, halo clair derrière le texte pour la lisibilité. La barre des univers a été retirée (le menu les propose déjà).
+- **A05 Explosion de saveurs** refaite : carrousel 3D des six vraies briques piloté au scroll, vague de couleur circulaire à chaque saveur (couleurs relevées dans l'animation officielle), nom géant derrière la brique, fruits de la charte projetés à chaque changement, barre de progression et navigation directe. Repli 2D avec les mêmes photos détourées ; grille statique en mouvement réduit.
+- **Bandeau « Dooleel sunu baykat yi »** : l'affiche de campagne (très vide) est remplacée par un bandeau plein écran sur la photo des cultivateurs, avec la signature en typographie défilante et le macaron « Tey mu neex ».
+- **Hero /le-jus** : éventail 3D des six briques qui s'ouvre à l'arrivée et s'écarte au scroll, « Tey mu neex » en fond, fruits flottants ; repli sur la photo officielle de la gamme.
+- **Nouvelles photos** intégrées sur /eau-minerale et dans la médiathèque.
+
+Phase 8 (préparation de la mise en ligne) :
+- LCP mobile de l'accueil : l'élément mesuré est la palme décorative. Son animation d'entrée ne la déplace plus (échelle décroissante), mais la mesure simulée reste entre 4,5 et 6,9 s selon les passages dans cet environnement. À remesurer sur l'hébergement de préproduction ; piste suivante : servir une palme plus légère sur mobile ou la rendre sans JavaScript.
+- Films en AV1 testés (SVT-AV1) : −30 % en moyenne mais perte de netteté visible à 480 px et fichiers plus lourds pour 330 ml / 500 ml. **Non retenu** : on garde le H.264 actuel.
+- Contraste : les étapes du « voyage d'une goutte » ne sont plus atténuées (seul le repère latéral s'allume).
+
+Mesures après ces changements (même environnement) : Lighthouse mobile accueil 56–73 (accessibilité 100), /le-jus 82 (accessibilité 100), /eau-minerale 97.
+
+## 11. Deuxième série de retours (27/11/2026)
+- Petits formats passés à **300 ml « L'astucieuse »** et **600 ml « La populaire »** (routes `/eau-minerale/300-ml` et `/600-ml`), illustrés par les photos de la marque avec un lent zoom ; les films 330/500 ne sont plus utilisés.
+- **Le groupe** : en-tête avec « SODECA » en lettres géantes découpées dans un paysage de Casamance, deux vraies photos de l'entreprise en cartes flottantes, chiffres publiés qui se comptent.
+- **Nos engagements** : en-tête avec mur vivant des photos d'actions RSE en trois colonnes défilantes (sens alternés, pause au survol, arrêt en mouvement réduit), thèmes avec compteurs.
+- **Actualités** : une de magazine (article à la une, quatre appels, fil des derniers titres qui défile), puis la liste filtrable.
+- **Contact** : en-tête plein écran « Parlons-en. », trois cartes Appeler / Écrire / Nous rendre visite, formulaire qui s'adapte au profil (particulier, professionnel, presse, emploi) et affiche l'adresse officielle destinataire.
+
+## 12. Troisième série de retours (27/11/2026)
+- **Pied de page** : la canopée de palmiers est désormais dans le flux (`components/layout/FooterCanopy.tsx`) et prend la couleur de la fin de chaque page ; elle ne recouvre plus la pagination des actualités ni « Suivre la Casamançaise ».
+- **Composition minérale (E04)** remplie d'après l'étiquette : huit éléments avec jauges proportionnelles et résidu sec mis en avant ; résumé sur chaque fiche format.

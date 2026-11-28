@@ -19,10 +19,12 @@ interface Props {
   /** « news » : filtre par rubrique ; « rse » : filtre par thème d'engagement. */
   mode: "news" | "rse";
   themes?: string[];
+  /** Article à la une en tête de liste (désactivé quand l'en-tête de page le présente déjà). */
+  showFeatured?: boolean;
 }
 
 /** Liste filtrable : recherche, rubrique ou thème, année, pagination. */
-export function NewsBrowser({ items, mode, themes = [] }: Props) {
+export function NewsBrowser({ items, mode, themes = [], showFeatured = true }: Props) {
   const reduce = useReducedMotion();
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("Tout");
@@ -49,7 +51,7 @@ export function NewsBrowser({ items, mode, themes = [] }: Props) {
   const current = Math.min(page, pages);
   const slice = filtered.slice((current - 1) * PER_PAGE, current * PER_PAGE);
   const pristine = group === "Tout" && year === "Toutes" && !query && current === 1;
-  const featured = pristine ? slice[0] : undefined;
+  const featured = pristine && showFeatured ? slice[0] : undefined;
   const rest = featured ? slice.slice(1) : slice;
 
   const reset = () => {

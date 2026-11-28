@@ -28,6 +28,19 @@ export function SceneLandToProduct() {
             scrollTrigger: { trigger: ".a07-window", start: "top 90%", end: "top 30%", scrub: 0.6 },
           },
         );
+        gsap
+          .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".a07-band", start: "top bottom", end: "bottom top", scrub: 0.5 } })
+          .fromTo(".a07-row-a", { xPercent: 0 }, { xPercent: -28 }, 0)
+          .fromTo(".a07-row-b", { xPercent: -30 }, { xPercent: 0 }, 0)
+          .fromTo(".a07-band-bg", { yPercent: -6 }, { yPercent: 6 }, 0);
+        gsap.from(".a07-sticker", {
+          scale: 0.4,
+          rotate: -20,
+          opacity: 0,
+          duration: 0.9,
+          ease: "back.out(1.8)",
+          scrollTrigger: { trigger: ".a07-band", start: "top 45%" },
+        });
         gsap.fromTo(
           ".a07-portrait",
           { yPercent: 18 },
@@ -39,7 +52,7 @@ export function SceneLandToProduct() {
   );
 
   return (
-    <section ref={root} className="relative bg-ecume py-[clamp(90px,14vh,170px)]" data-nav-theme="light" aria-labelledby="a07-title">
+    <section ref={root} className="relative bg-ecume pt-[clamp(90px,14vh,170px)]" data-nav-theme="light" aria-labelledby="a07-title">
       <div className="shell grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
         <div className="relative">
           <div className="a07-window relative aspect-[852/480] w-full overflow-hidden rounded-[28px] bg-foret">
@@ -82,19 +95,44 @@ export function SceneLandToProduct() {
         </div>
       </div>
 
-      <figure className="shell mt-[clamp(100px,14vh,160px)]">
-        <Image
-          src="/assets/images/campagnes/dooleel-sunu-baykat-yi.webp"
-          alt="Campagne Casamançaise Le Jus : « Dooleel sunu baykat yi — Tey mu neex »"
-          width={1800}
-          height={848}
-          sizes="(min-width: 1280px) 1200px, 94vw"
-          className="mx-auto h-auto w-full max-w-[1200px]"
-        />
-        <figcaption className="t-small mx-auto mt-2 max-w-[1200px] text-foret/75">
-          « Dooleel sunu baykat yi » : renforcer nos cultivateurs. Visuel de campagne Casamançaise Le Jus.
-        </figcaption>
-      </figure>
+      {/* Signature de campagne « Dooleel sunu baykat yi » : bandeau plein écran, typographie cinétique */}
+      <div className="a07-band relative mt-[clamp(110px,16vh,180px)] flex h-[clamp(560px,92svh,900px)] flex-col justify-center overflow-hidden bg-foret-900 text-ecume" data-nav-theme="dark">
+        <div className="a07-band-bg absolute inset-[-8%_0]">
+          <Image
+            src="/assets/images/casamance/champs.webp"
+            alt="Des cultivateurs, outils sur l'épaule, dans un champ sous un rônier"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,36,15,0.55)_0%,rgba(3,36,15,0.35)_40%,rgba(3,36,15,0.9)_100%)]" />
+
+        <div aria-hidden className="relative">
+          <p className="a07-row-a t-display whitespace-nowrap text-[clamp(4.2rem,13vw,13rem)] leading-[0.9]">
+            Dooleel sunu baykat yi · Dooleel sunu baykat yi
+          </p>
+          <p className="a07-row-b t-display whitespace-nowrap text-[clamp(3rem,9vw,9rem)] leading-[0.95] text-transparent [-webkit-text-stroke:2px_var(--color-soleil)]">
+            Renforcer nos cultivateurs · Renforcer nos cultivateurs ·
+          </p>
+        </div>
+
+        <div className="shell relative mt-[clamp(28px,6vh,64px)] flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-[40ch]">
+            <h3 className="sr-only">Dooleel sunu baykat yi : renforcer nos cultivateurs</h3>
+            <p className="t-lead text-[clamp(1.1rem,1.5vw,1.35rem)] text-ecume/95">
+              Des partenariats avec les producteurs pour des récoltes stables et une rémunération juste. Le jus au goût du terroir commence avec celles et ceux qui le cultivent.
+            </p>
+            <p className="t-small mt-3 text-ecume/80">Signature de la campagne Casamançaise Le Jus.</p>
+          </div>
+          <div className="a07-sticker relative">
+            <Image src="/assets/sprites/deco-a.webp" alt="" width={230} height={248} className="absolute -right-10 -top-14 h-auto w-20 rotate-12" />
+            <span className="t-display block -rotate-[4deg] bg-soleil px-6 py-3 text-[clamp(2rem,3.6vw,3.4rem)] leading-none text-foret shadow-[0_18px_40px_rgba(0,0,0,0.3)]">
+              Tey mu neex
+            </span>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

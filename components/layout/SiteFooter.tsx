@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { footerNav } from "@/data/navigation";
 import { contact, socials } from "@/data/company";
+import { FooterCanopy } from "./FooterCanopy";
 
 const columns = [
   { title: "Nos univers", links: footerNav.univers },
@@ -12,16 +13,10 @@ const columns = [
 /** Footer : canopée de palmiers de la charte, coordonnées officielles, mention de démonstration. */
 export function SiteFooter() {
   return (
+    <>
+    <FooterCanopy />
     <footer className="relative bg-[#2a6535] text-ecume" data-nav-theme="dark">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-[clamp(48px,9vw,130px)] overflow-hidden">
-        <Image
-          src="/assets/branding/canopee.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-top"
-        />
-      </div>
+
 
       <div className="shell grid gap-14 pb-28 pt-16 lg:grid-cols-[1.1fr_2fr] lg:gap-20 lg:pt-20">
         <div className="flex flex-col gap-8">
@@ -78,5 +73,6 @@ export function SiteFooter() {
         </ul>
       </div>
     </footer>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate, latestNews, partners, testimonials } from "@/data/community";
+import { formatDate, latestNews, partners } from "@/data/community";
+import { allTestimonials } from "@/data/people";
 import { AutoVideo } from "@/components/immersive/AutoVideo";
 import { FilmDialog } from "@/components/immersive/FilmDialog";
 
@@ -9,31 +10,65 @@ import { FilmDialog } from "@/components/immersive/FilmDialog";
  * partenaires publiés, dernières chroniques et film publicitaire Le Jus.
  * L'image de l'ambassadeur n'est pas utilisée tant que les droits ne sont pas vérifiés.
  */
+const tones = [
+  { box: "bg-soleil text-foret", avatar: "bg-foret text-soleil", meta: "text-foret/80" },
+  { box: "bg-ecume text-foret", avatar: "bg-casa text-ecume", meta: "text-foret/75" },
+  { box: "bg-foret text-ecume", avatar: "bg-bulle text-foret", meta: "text-ecume/80" },
+  { box: "bg-[#FA9F01] text-foret", avatar: "bg-ecume text-foret", meta: "text-foret/85" },
+  { box: "bg-menthe text-foret", avatar: "bg-foret text-ecume", meta: "text-foret/75" },
+  { box: "bg-casa text-ecume", avatar: "bg-soleil text-foret", meta: "text-ecume/85" },
+];
+const half = Math.ceil(allTestimonials.length / 2);
+const rows = [allTestimonials.slice(0, half), allTestimonials.slice(half)];
+
 export function SceneCommunity() {
   const logos = partners.filter((p) => p.logo);
 
   return (
     <section className="relative bg-ciel py-[clamp(90px,14vh,170px)]" data-nav-theme="light" aria-labelledby="a10-title">
-      <div className="shell">
+      <div className="shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
         <h2 id="a10-title" className="t-display fs-1 max-w-[14ch]">Ils parlent de la Casamançaise</h2>
+        <p className="flex items-end gap-4 lg:pb-3">
+          <span className="t-display text-[clamp(4.5rem,8vw,8rem)] leading-[0.8] text-casa">{allTestimonials.length}</span>
+          <span className="max-w-[18ch] pb-1 text-[1.02rem] text-foret/85">messages de consommateurs, publiés sur les réseaux de la marque</span>
+        </p>
+      </div>
 
-        <ul className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2">
-          {testimonials.map((t, i) => (
-            <li key={t.author} className={i % 2 ? "md:mt-20" : ""}>
-              <figure>
-                <blockquote className="t-title text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.08]">
-                  <span aria-hidden className="mr-1 text-casa">«</span>
-                  {t.quote}
-                  <span aria-hidden className="ml-1 text-casa">»</span>
-                </blockquote>
-                <figcaption className="mt-4 text-foret/85">
-                  {t.author} · sur {t.platform}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-        <Link href="/temoignages" className="link-stroke mt-10">Lire tous les témoignages</Link>
+      {/* Deux rangées de bulles qui défilent en sens inverse ; pause au survol. */}
+      <div className="relative mt-14 grid gap-6 overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto">
+        <span aria-hidden className="t-display pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none text-[clamp(18rem,40vw,40rem)] leading-none text-ecume/60">«</span>
+        {rows.map((row, r) => (
+          <div key={r} className="group">
+            <ul
+              className={`flex w-max gap-6 pr-6 motion-safe:animate-[ticker_var(--d)_linear_infinite] group-hover:[animation-play-state:paused] ${r ? "[animation-direction:reverse]" : ""}`}
+              style={{ "--d": `${r ? 86 : 74}s` } as React.CSSProperties}
+            >
+              {[...row, ...row].map((t, i) => {
+                const tone = tones[(i + r * 3) % tones.length];
+                const dup = i >= row.length;
+                return (
+                  <li key={`${t.author}-${i}`} aria-hidden={dup || undefined} className={`relative w-[min(78vw,400px)] shrink-0 ${i % 2 ? "mt-6" : ""}`}>
+                    <figure className={`relative flex h-full flex-col justify-between rounded-[26px_26px_26px_6px] p-6 shadow-[0_24px_50px_-32px_rgba(3,36,15,0.55)] ${tone.box}`}>
+                      <blockquote className={`t-title leading-[1.12] ${t.quote.length < 40 ? "text-[1.75rem]" : "text-[1.3rem]"}`}>« {t.quote} »</blockquote>
+                      <figcaption className="mt-5 flex items-center gap-3 text-[0.92rem]">
+                        <span aria-hidden className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[0.95rem] font-bold uppercase ${tone.avatar}`}>
+                          {t.author.replace(/[^\p{L}]/gu, "").charAt(0)}
+                        </span>
+                        <span>
+                          <span className="block font-semibold">{t.author}</span>
+                          <span className={`block ${tone.meta}`}>sur {t.platform}</span>
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="shell">
+        <Link href="/temoignages" className="link-stroke mt-8">Lire tous les témoignages</Link>
       </div>
 
       <div className="mt-[clamp(80px,12vh,130px)] bg-ecume py-10">

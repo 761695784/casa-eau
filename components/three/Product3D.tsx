@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
+import { useWebGL } from "@/lib/three/webgl";
 import { useInView } from "@/hooks/useInView";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { StageModel } from "./ProductStage";
@@ -22,24 +23,7 @@ interface Props {
   fallbackClassName?: string;
 }
 
-let webglCache: boolean | undefined;
-function hasWebGL() {
-  if (webglCache === undefined) {
-    try {
-      const c = document.createElement("canvas");
-      const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
-      // Rendu logiciel (SwiftShader, llvmpipe…) : trop lent pour une scène continue, on garde la photo.
-      const info = gl?.getExtension("WEBGL_debug_renderer_info");
-      const renderer = info && gl ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
-      webglCache = !!gl && (/[?&]force3d/.test(location.search) || !/swiftshader|llvmpipe|software|basic render/i.test(renderer));
-      gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    } catch {
-      webglCache = false;
-    }
-  }
-  return webglCache;
-}
-const noop = () => () => undefined;
+
 
 /**
  * Produit réel en 3D (révolution du détourage pour les bouteilles, volume + photo pour les briques).
@@ -51,7 +35,7 @@ export function Product3D({ model, fallback, rotation, className = "", followPoi
   const near = useInView(ref, "300px", true);
   const visible = useInView(ref, "0px");
   const reduced = useReducedMotion();
-  const webgl = useSyncExternalStore(noop, hasWebGL, () => false);
+  const webgl = useWebGL();
   const [ready, setReady] = useState(false);
 
   const use3D = webgl && !reduced && near;

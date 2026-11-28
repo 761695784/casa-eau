@@ -43,7 +43,7 @@ export function SceneFinale() {
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-foret pb-[clamp(160px,22vh,240px)] pt-[clamp(90px,14vh,170px)] text-ecume" data-nav-theme="dark" aria-labelledby="a11-title">
+    <section ref={root} className="relative overflow-hidden bg-foret pb-[clamp(80px,12vh,150px)] pt-[clamp(90px,14vh,170px)] text-ecume" data-nav-theme="dark" aria-labelledby="a11-title">
       <div className="shell relative text-center">
         <h2 id="a11-title" className="a11-title t-display fs-hero mx-auto max-w-[12ch]">
           <span className="block overflow-hidden pb-[0.05em]"><span className="a11-title-line block">Naturelle</span></span>

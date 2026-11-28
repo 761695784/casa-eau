@@ -13,6 +13,9 @@ const films = [
 ];
 
 const photos: Photo[] = [
+  { src: "/assets/images/photos/eau-bolong.webp", alt: "Trois bouteilles La Casamançaise posées dans l'eau d'un bolong, la mangrove en arrière-plan", w: 1500, h: 843 },
+  { src: "/assets/images/photos/eau-1-5l-feuillage.webp", alt: "Une bouteille La Casamançaise 1,5 L posée dans le sable, entre les feuilles", w: 1500, h: 843 },
+  { src: "/assets/images/photos/eau-plage.webp", alt: "Une petite bouteille La Casamançaise sous les palmes, la plage en arrière-plan", w: 800, h: 684 },
   { src: "/assets/images/casamance/chemin-ecole.webp", alt: "Deux écoliers main dans la main sur un chemin de terre rouge bordé de verdure", w: 2000, h: 851 },
   { src: "/assets/images/campagnes/eau-1-5l.webp", alt: "Campagne La Casamançaise 1,5 L « L'incontournable »", w: 1080, h: 1080 },
   { src: "/assets/images/casamance/palmier-jaune.webp", alt: "Une femme en robe jaune appuyée sur un palmier penché au-dessus du bolong", w: 2000, h: 841 },
@@ -49,8 +52,8 @@ export default function Page() {
             ))}
           </div>
           <h3 className="t-title mt-14 text-[1.5rem]">Une bouteille pour chaque occasion</h3>
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-5">
-            {waterFormats.map((f) => (
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
+            {waterFormats.filter((f) => f.video).map((f) => (
               <FilmDialog key={f.slug} variant="card" square className="aspect-square" src={f.video!} poster={f.poster!} title={`Film ${f.name}`} label={`${f.capacity} · ${f.tagline}`} />
             ))}
           </div>

@@ -29,7 +29,8 @@ export function FiltrationScene() {
         tl.fromTo(".e03-drop", { top: "4%" }, { top: "86%", duration: 1 }, 0)
           .fromTo(".e03-trail", { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0);
         gsap.utils.toArray<HTMLElement>(".e03-step").forEach((s, i) => {
-          tl.fromTo(s, { opacity: 0.25 }, { opacity: 1, duration: 0.12 }, 0.08 + i * 0.36);
+          // Le texte reste lisible ; seul le repère latéral s'allume au passage de la goutte.
+          tl.fromTo(s, { borderLeftColor: "rgba(5,57,29,0.15)" }, { borderLeftColor: "#066730", duration: 0.12 }, 0.08 + i * 0.36);
         });
       });
     },
@@ -43,7 +44,7 @@ export function FiltrationScene() {
           <h2 id="e03-title" className="t-display fs-1 max-w-[11ch]">Le voyage d&apos;une goutte.</h2>
           <ol className="mt-10 grid gap-7">
             {steps.map((s) => (
-              <li key={s.title} className="e03-step">
+              <li key={s.title} className="e03-step border-l-4 border-foret/15 pl-5">
                 <h3 className="t-title text-[clamp(1.4rem,2vw,1.9rem)]">{s.title}</h3>
                 <p className="mt-1 max-w-[40ch] text-foret/80">{s.text}</p>
               </li>

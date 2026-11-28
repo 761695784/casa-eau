@@ -19,15 +19,16 @@ Fraîcheur, authenticité, fierté locale, confiance. Détails : `docs/creative-
 - Uniquement les vrais produits et emballages (`public/assets/products`, `flavours`, vidéos officielles).
 - Interdit : inventer/redessiner une bouteille ou une brique, déformer un logo ou une étiquette, inventer une contenance, une composition, une valeur nutritionnelle, un produit.
 - 3D uniquement à partir des vrais détourages (décision Majeli Connect, 27/11/2026) : bouteilles = révolution de la silhouette mesurée sur la photo, avec la photo projetée telle quelle (`components/three/ProductModels.tsx`, profils dans `data/bottle-profiles.json`) ; briques = photo de face officielle posée sur un volume dont les flancs reprennent la couleur relevée sur l'emballage (`brickSide`). Rotation limitée (±0,75 rad bouteilles, ±0,55 rad briques) pour que l'étiquette visible reste celle de la photo. Jamais de modèle inventé, jamais de 360°.
-- Repli systématique sur la photo : sans WebGL, en rendu logiciel (SwiftShader/llvmpipe), en mouvement réduit, avant le chargement. `?force3d` force la 3D pour les tests.
+- Repli systématique sur la photo : sans WebGL, en rendu logiciel (SwiftShader/llvmpipe), en mouvement réduit, avant le chargement. `?force3d` force la 3D pour les tests. Détection partagée : `lib/three/webgl.ts` (`useWebGL`).
+- Plusieurs briques dans une même scène : `components/three/BrickCarousel3D.tsx` (carrousel A05, éventail J01). Seules les 6 saveurs dont la brique officielle détourée existe y figurent ; Bissap-Menthe et Bouye-Gingembre restent présentées par leur composition officielle.
 - Un détourage incomplet (`jus-bouye-gingembre-photo.webp`) n'est jamais présenté comme produit entier.
-- Contenances : afficher **330 ml et 500 ml**, comme sur les étiquettes et les films officiels (décision Majeli Connect, 27/11/2026). Le site actuel indique 300 ml / 600 ml : écart documenté dans `docs/source-audit.md` (C1/C2), à signaler à la SODECA.
+- Contenances : **300 ml « L'astucieuse » et 600 ml « La populaire »**, comme le site officiel et les étiquettes des photos produit (décision finale Majeli Connect, 27/11/2026). Les films `eau-330ml.mp4` / `eau-500ml.mp4` affichent d'autres contenances : ne jamais les utiliser ; ces formats sont illustrés par `images/photos/format-300ml.webp` et `format-600ml.webp`.
 - Fruits, feuilles, gouttes, bulles peuvent être animés s'ils ne trompent pas sur la composition.
 
 ## Sources officielles
 - https://www.casamancaise.com/ — audit complet dans `docs/source-audit.md` (URL, faits, contradictions, manques).
 - Toute donnée vit dans `data/*.ts` avec sa `sourceUrl`. **Ne jamais inventer un fait, un chiffre, une date, un témoignage.** Si l'info manque : ne rien afficher ou afficher « en attente de validation ».
-- Emplois : afficher « plus de 400 » (contradiction 400/550). Composition minérale : non publiée.
+- Emplois : afficher « plus de 400 » (contradiction 400/550). Composition minérale : reprise de l'étiquette (`mineralComposition` dans `data/products.ts`), pH non indiqué donc jamais affiché.
 - Ambassadeur (Sadio Mané) : aucune image tant que les droits ne sont pas vérifiés.
 
 ## Architecture

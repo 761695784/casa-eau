@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { NewsHero } from "@/components/news/NewsHero";
 import { NewsBrowser } from "@/components/news/NewsBrowser";
 import { articles } from "@/data/news";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -9,14 +9,11 @@ export const metadata: Metadata = pageMetadata("Actualités", "Les chroniques de
 export default function Page() {
   return (
     <>
-      <PageHeader
-        title="Actualités"
-        intro="Partenariats, événements, vie des équipes et actions sur le terrain : les nouvelles de la Casamançaise et de la SODECA."
-        crumbs={[{ label: "Actualités" }]}
-      />
-      <section className="bg-ecume pb-[clamp(80px,12vh,140px)] text-foret" data-nav-theme="light" aria-label="Articles">
+      <NewsHero />
+      <section className="bg-ecume pb-[clamp(64px,10vh,120px)] pt-[clamp(56px,9vh,100px)] text-foret" data-nav-theme="light" aria-labelledby="tous-les-articles">
         <div className="shell">
-          <NewsBrowser items={articles} mode="news" />
+          <h2 id="tous-les-articles" className="t-display fs-2 mb-8">Tous les articles</h2>
+          <NewsBrowser items={articles} mode="news" showFeatured={false} />
         </div>
       </section>
     </>

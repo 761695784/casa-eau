@@ -131,8 +131,8 @@ Série de 23 portraits de collaborateurs (magasinier, promotrice, contrôle qual
 
 | # | Sujet | Source A | Source B | Présentation retenue |
 |---|---|---|---|---|
-| C1 | Petit format d'eau | Page Eau : **300ml** « l'astucieuse » ; fichier `300mL-•-1080x1080` | Étiquette et titre de l'animation : **330 ML** « l'avantageuse » ; témoignage client « 330ml » | **Décision Majeli Connect (27/11/2026)** : afficher 330 ml « L'avantageuse », comme l'étiquette et le film ; écart à signaler à la SODECA |
-| C2 | Format intermédiaire | Page Eau : **600 ml** « la populaire » ; fichier `600mL-•-1080x1080` | Étiquette et titre de l'animation : **500 ML** « la pratique » | Idem C1 : afficher 500 ml « La pratique » |
+| C1 | Petit format d'eau | Page Eau : **300ml** « l'astucieuse » ; fichier `300mL-•-1080x1080` | Étiquette et titre de l'animation : **330 ML** « l'avantageuse » ; témoignage client « 330ml » | **Décision finale Majeli Connect (27/11/2026)** : afficher **300 ml « L'astucieuse »**, comme le site et les étiquettes des photos produit (`DSC08806`, `DSC08492`). Le film « 330 ML » n'est plus utilisé ; le format est illustré par la photo |
+| C2 | Format intermédiaire | Page Eau : **600 ml** « la populaire » ; fichier `600mL-•-1080x1080` | Étiquette et titre de l'animation : **500 ML** « la pratique » | Idem C1 : afficher **600 ml « La populaire »** ; le film « 500 ML » n'est plus utilisé |
 | C3 | Nom de fichier « 15L » | `15L.png`, `15L-1080x1080` | Étiquette et animation : **1,5 L** | 1,5 L (le « 15L » est une abréviation de 1,5 L) |
 | C4 | Emplois créés | Accueil : « 550 emplois » | Page Eau : « plus de 400 emplois » | « Plus de 400 emplois » (borne basse compatible avec les deux) |
 | C5 | Nombre de saveurs | Lancement (mai 2025) : 6 + Maad-Mangue | `/le-jus/` : 8 saveurs dont Mangue | 8 saveurs listées ; Mangue sans fiche détaillée |
@@ -143,7 +143,7 @@ Série de 23 portraits de collaborateurs (magasinier, promotrice, contrôle qual
 | C10 | « 4K » | Nom du film `CASAMANCAISE-LE-JUS-4K-2MN` | Résolution réelle 852×480 | Usage en fond atténué uniquement |
 
 ## 5. Contenus manquants (à demander à la SODECA)
-- Composition minérale de l'eau (Ca, Mg, Na, K, HCO₃, SO₄, Cl, NO₃, résidu sec, pH) — **aucune valeur publiée** ; la section E04 restera en attente.
+- Composition minérale de l'eau : **aucune valeur publiée sur le site**. Valeurs reprises de l'étiquette (photo fournie par Majeli Connect le 27/11/2026, en mg/l) : calcium 4,08 · sodium 4,21 · magnésium 0,39 · potassium 0,18 · chlorures 3,64 · nitrates 2,41 · sulfates 0,64 · bicarbonates 0,18 · résidu sec à 180 °C 24,5. Le pH n'y figure pas. Données dans `data/products.ts` (`mineralComposition`).
 - Profondeur du captage, procédé d'embouteillage, capacités de production.
 - Liste des saveurs disponibles en 200 ml.
 - Nutrition de Maad-Mangue, Tropical et Mangue ; ingrédients de Mangue.

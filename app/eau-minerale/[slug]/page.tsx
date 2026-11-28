@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AutoVideo } from "@/components/immersive/AutoVideo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { OtherUniverses } from "@/components/products/OtherUniverses";
-import { getWaterFormat, waterFormats } from "@/data/products";
+import { fr, getWaterFormat, mineralComposition, waterFormats } from "@/data/products";
 import { originFacts } from "@/data/company";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -54,7 +54,11 @@ export default async function Page({ params }: PageProps<"/eau-minerale/[slug]">
             </div>
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-[640px] overflow-hidden rounded-[28px_44px_30px_40px] bg-[#010a05]">
-            <AutoVideo src={f.video!} poster={f.poster!} alt={`Film officiel du format ${f.capacity}, « ${f.tagline} »`} className="h-full w-full object-cover" />
+            {f.video ? (
+              <AutoVideo src={f.video} poster={f.poster!} alt={`Film officiel du format ${f.capacity}, « ${f.tagline} »`} className="h-full w-full object-cover" />
+            ) : (
+              <Image src={f.image!} alt={`Bouteille ${f.name}, photo de la marque`} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            )}
           </div>
         </div>
       </section>
@@ -69,9 +73,20 @@ export default async function Page({ params }: PageProps<"/eau-minerale/[slug]">
               <div><dt className="font-bold">Origine</dt><dd className="mt-1 text-foret/80">{originFacts.place}, {originFacts.region}</dd></div>
               <div><dt className="font-bold">Filtration</dt><dd className="mt-1 text-foret/80">Naturelle, par plusieurs couches de sable fin</dd></div>
             </dl>
-            <p className="t-small mt-8 max-w-[52ch] text-foret/75">
-              Composition minérale : à reprendre de l&apos;étiquette officielle, non publiée à ce jour sur le site de la marque.
-            </p>
+            <div className="mt-10 rounded-[20px_30px_22px_28px] bg-ecume p-6">
+              <p className="font-bold">Composition (mg/l, d&apos;après l&apos;étiquette)</p>
+              <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-[0.98rem] sm:grid-cols-4">
+                {mineralComposition.rows.map((r) => (
+                  <div key={r.label} className="flex justify-between gap-2 border-b border-foret/10 py-1">
+                    <dt className="text-foret/80">{r.label}</dt>
+                    <dd className="font-semibold">{fr(r.value)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-[0.98rem]">
+                {mineralComposition.dryResidue.label} : <strong>{fr(mineralComposition.dryResidue.value)} mg/l</strong>
+              </p>
+            </div>
           </div>
           {campaign && (
             <div className="relative aspect-square w-full overflow-hidden rounded-[40px_26px_36px_28px]">

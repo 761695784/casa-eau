@@ -6,31 +6,32 @@ const JUICE_PAGE = `${SITE}/nos-jus/`;
 
 /**
  * Formats d'eau minérale.
- * Les petits formats suivent les étiquettes et les films officiels (330 ml, 500 ml),
- * à la demande de Majeli Connect ; le site actuel indique 300 ml et 600 ml (voir docs/source-audit.md, C1/C2).
+ * Petits formats : 300 ml « l'astucieuse » et 600 ml « la populaire », comme le site officiel et les
+ * étiquettes des photos produit (décision Majeli Connect, 27/11/2026). Les deux films d'animation
+ * affichent 330 ml / 500 ml : ils ne sont pas utilisés ; ces formats sont illustrés par les photos.
  */
 export const waterFormats: WaterFormat[] = [
   {
-    slug: "330-ml",
+    slug: "300-ml",
     universe: "eau-minerale",
-    name: "La Casamançaise 330 ml",
-    capacity: "330 ml",
-    ml: 330,
-    tagline: "L'avantageuse",
-    video: "/assets/videos/formats/eau-330ml.mp4",
-    poster: "/assets/videos/formats/eau-330ml-poster.webp",
-    verification: { status: "verified", sourceUrl: "Étiquette et film officiel « 330 ML L'avantageuse »" },
+    name: "La Casamançaise 300 ml",
+    capacity: "300 ml",
+    ml: 300,
+    tagline: "L'astucieuse",
+    image: "/assets/images/photos/format-300ml.webp",
+    poster: "/assets/images/photos/format-300ml.webp",
+    verification: { status: "verified", sourceUrl: WATER_PAGE },
   },
   {
-    slug: "500-ml",
+    slug: "600-ml",
     universe: "eau-minerale",
-    name: "La Casamançaise 500 ml",
-    capacity: "500 ml",
-    ml: 500,
-    tagline: "La pratique",
-    video: "/assets/videos/formats/eau-500ml.mp4",
-    poster: "/assets/videos/formats/eau-500ml-poster.webp",
-    verification: { status: "verified", sourceUrl: "Étiquette et film officiel « 500 ML La pratique »" },
+    name: "La Casamançaise 600 ml",
+    capacity: "600 ml",
+    ml: 600,
+    tagline: "La populaire",
+    image: "/assets/images/photos/format-600ml.webp",
+    poster: "/assets/images/photos/format-600ml.webp",
+    verification: { status: "verified", sourceUrl: WATER_PAGE },
   },
   {
     slug: "1-l",
@@ -246,3 +247,26 @@ export const juiceRangeFacts = [
 
 export const getFlavour = (slug: string) => flavours.find((f) => f.slug === slug);
 export const getWaterFormat = (slug: string) => waterFormats.find((f) => f.slug === slug);
+
+/**
+ * Composition de l'eau minérale, en mg/l, telle qu'imprimée sur l'étiquette
+ * (photo de l'étiquette fournie par Majeli Connect le 27/11/2026). Ordre de l'étiquette.
+ */
+export const mineralComposition = {
+  rows: [
+    { label: "Calcium", symbol: "Ca", value: 4.08 },
+    { label: "Sodium", symbol: "Na", value: 4.21 },
+    { label: "Magnésium", symbol: "Mg", value: 0.39 },
+    { label: "Potassium", symbol: "K", value: 0.18 },
+    { label: "Chlorures", symbol: "Cl", value: 3.64 },
+    { label: "Nitrates", symbol: "NO₃", value: 2.41 },
+    { label: "Sulfates", symbol: "SO₄", value: 0.64 },
+    { label: "Bicarbonates", symbol: "HCO₃", value: 0.18 },
+  ],
+  dryResidue: { label: "Résidu sec à 180 °C", value: 24.5 },
+  unit: "mg/l",
+  source: "Étiquette de la bouteille La Casamançaise",
+} as const;
+
+/** Nombre au format français (virgule décimale). */
+export const fr = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { ArrowDown, Citrus, Droplets, Sparkles } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { scrollToTarget } from "@/lib/animations/lenis-store";
 import { Product3D } from "@/components/three/Product3D";
@@ -14,11 +14,6 @@ const palms = [
   { cls: "left-[-70vw] bottom-[-34vh] w-[120vw] sm:left-[-30vw] sm:bottom-[-60vh] sm:w-[56vw] rotate-[150deg] blur-[3px]", depth: 1.2 },
 ];
 
-const universes = [
-  { href: "/eau-minerale", label: "Eau minérale", Icon: Droplets },
-  { href: "/eau-gazeuse", label: "Eau gazeuse", Icon: Sparkles },
-  { href: "/le-jus", label: "Le Jus", Icon: Citrus },
-];
 
 /**
  * A01 — L'éveil de la nature.
@@ -37,7 +32,8 @@ export function SceneAwakening() {
         const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
         intro
           .from(".a01-sky", { scale: 1.15, duration: 2.4 }, 0)
-          .from(".a01-palm", { opacity: 0.55, xPercent: (i) => (i % 2 ? 16 : -16), yPercent: -10, duration: 2, stagger: 0.1 }, 0)
+          // Échelle décroissante (et non un déplacement) : la surface visible ne grandit pas, le LCP reste au premier rendu.
+          .from(".a01-palm", { opacity: 0.6, scale: 1.12, rotate: (i) => (i % 2 ? 5 : -5), duration: 2, stagger: 0.1 }, 0)
           .fromTo(".a01-signature", { clipPath: "inset(0% 58% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power3.out" }, 0)
           .from(".a01-bottle", { yPercent: 18, opacity: 0, scale: 0.92, duration: 1.8 }, 0.25)
           .from(".a01-reveal", { y: 26, opacity: 0, duration: 1, stagger: 0.08 }, 0.9);
@@ -71,34 +67,40 @@ export function SceneAwakening() {
         </div>
       ))}
 
-      <div className="shell relative z-10 grid min-h-svh grid-rows-[auto_1fr] items-center gap-4 pb-8 pt-[calc(var(--header-h)+2svh)] lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-1 lg:gap-8 lg:pb-[13svh]">
-        <div className="a01-bottle relative order-1 h-[44svh] lg:order-2 lg:h-[82svh]">
-          <Product3D
-            model={{ kind: "bottle", which: "eau-1-5l" }}
-            rotation={rotation}
-            fallback={{ src: "/assets/products/eau-1-5l.webp", alt: "Bouteille La Casamançaise 1,5 L", w: 335, h: 987 }}
-            className="h-full w-full"
-            cameraZ={6.4}
+      <div className="shell relative z-10 flex min-h-svh flex-col items-center pb-[max(64px,6svh)] sm:pb-[max(28px,4svh)] pt-[calc(var(--header-h)+1svh)] text-center">
+        <h1 id="a01-title" className="a01-copy relative z-0">
+          <span className="sr-only">La Casamançaise, eau minérale naturelle de Casamance — </span>
+          <Image
+            src="/assets/branding/naturelle-comme-jaime.webp"
+            alt="Naturelle comme j'aime"
+            width={1400}
+            height={986}
+            priority
+            sizes="(min-width: 1024px) 440px, 72vw"
+            className="a01-signature mx-auto h-auto w-[min(440px,72vw,38svh*1.42)]"
           />
+        </h1>
+
+        <div className="a01-bottle relative z-10 -mt-[6svh] w-full flex-1 min-h-[34svh]">
+          <div className="absolute inset-0">
+            <Product3D
+              model={{ kind: "bottle", which: "eau-1-5l" }}
+              rotation={rotation}
+              fallback={{ src: "/assets/products/eau-1-5l.webp", alt: "Bouteille La Casamançaise 1,5 L", w: 335, h: 987 }}
+              className="h-full w-full"
+              fallbackClassName="h-[86%]"
+              cameraZ={6}
+            />
+          </div>
         </div>
 
-        <div className="a01-copy order-2 lg:order-1 lg:self-end">
-          <h1 id="a01-title">
-            <span className="sr-only">La Casamançaise, eau minérale naturelle de Casamance — </span>
-            <Image
-              src="/assets/branding/naturelle-comme-jaime.webp"
-              alt="Naturelle comme j'aime"
-              width={1400}
-              height={986}
-              priority
-              sizes="(min-width: 1024px) 560px, 80vw"
-              className="a01-signature -ml-[3%] h-auto w-[min(560px,80vw)]"
-            />
-          </h1>
-          <p className="a01-reveal t-lead fs-lead mt-4 max-w-[30ch] text-foret">
+        <div className="a01-copy relative z-20 mt-2 flex flex-col items-center">
+          {/* Halo clair : le texte reste lisible quelle que soit la palme derrière. */}
+          <span aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[180%] w-[150%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(243,248,245,0.95),rgba(243,248,245,0.75)_55%,rgba(243,248,245,0))]" />
+          <p className="a01-reveal max-w-[34ch] text-[clamp(1.1rem,1.5vw,1.35rem)] font-medium leading-snug text-foret">
             Eau minérale naturelle puisée au cœur de la Casamance, à Boucotte Diembéring.
           </p>
-          <div className="a01-reveal mt-7 flex flex-wrap items-center gap-3">
+          <div className="a01-reveal mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link href="/nos-produits" className="btn btn-primary">Découvrir nos produits</Link>
             <button
               type="button"
@@ -106,7 +108,7 @@ export function SceneAwakening() {
                 const t = document.getElementById("la-source");
                 if (t) scrollToTarget(t);
               }}
-              className="btn btn-ghost text-foret"
+              className="btn btn-ghost bg-ecume/70 text-foret"
             >
               <ArrowDown aria-hidden size={18} strokeWidth={2.2} />
               Descendre à la source
@@ -114,20 +116,6 @@ export function SceneAwakening() {
           </div>
         </div>
       </div>
-
-      <nav aria-label="Nos univers" className="a01-reveal absolute inset-x-0 bottom-0 z-10 hidden border-t border-foret/10 bg-ecume/55 backdrop-blur-md lg:block">
-        <ul className="shell grid grid-cols-3">
-          {universes.map(({ href, label, Icon }, i) => (
-            <li key={href} className={i ? "border-l border-foret/10" : ""}>
-              <Link href={href} className="group flex h-[9svh] min-h-16 items-center gap-4 px-6 text-foret">
-                <Icon aria-hidden size={22} strokeWidth={1.8} className="text-casa" />
-                <span className="t-title text-[1.35rem]">{label}</span>
-                <span aria-hidden className="ml-auto h-[2px] w-8 origin-left scale-x-50 bg-soleil transition-transform duration-500 group-hover:scale-x-100" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       <div className="a01-veil pointer-events-none absolute inset-0 z-20 bg-[#010a05] opacity-0" aria-hidden />
     </section>

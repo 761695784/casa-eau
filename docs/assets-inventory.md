@@ -181,3 +181,13 @@ Légende transparence : ✓ = canal alpha réellement utilisé, — = opaque.
 | Film Le Jus | Extraits MP4 muets en fond + film complet à la demande | Narration humaine authentique |
 | `pack-et-verre.gif` | Séquence WebP transparente pilotée au scroll (J07, `components/products/PourSequence.tsx`) | Un GIF de 35 Mo n'est jamais chargé ; la séquence ne se charge qu'à l'approche de la scène |
 | Bulles, gouttes | Canvas 2D | Quelques centaines de particules : Canvas 2D suffit, pas de WebGL |
+
+## Ajouts du 27/11/2026 (photos fournies par Majeli Connect)
+
+| Original (dans `public/assets/`) | Copie optimisée | Usage |
+|---|---|---|
+| `DSC08806-1.png` (1500×843) | `images/photos/eau-bolong.webp` (63 Ko) | Bandeau plein écran « Au bord du bolong » (/eau-minerale), médiathèque |
+| `DSC08653-1.png` (1500×843) | `images/photos/eau-1-5l-feuillage.webp` (60 Ko) | Grande image de « Une source, un territoire » (/eau-minerale), médiathèque |
+| `DSC08492-Modifier-3.jpg` (800×684) | `images/photos/eau-plage.webp` (31 Ko) | « Une source, un territoire » (/eau-minerale), médiathèque |
+
+Les étiquettes visibles sur `DSC08806` et `DSC08492` indiquent **300 ml** et **600 ml** : ce sont les contenances retenues (voir `source-audit.md`, C1/C2). Recadrages carrés pour les formats : `images/photos/format-300ml.webp` (depuis DSC08492) et `format-600ml.webp` (depuis DSC08806). Les films `videos/formats/eau-330ml.mp4` et `eau-500ml.mp4` ne sont plus utilisés. Les trois originaux peuvent être déplacés dans `CASAMANCAISE/` : ils ne sont pas référencés par le site.

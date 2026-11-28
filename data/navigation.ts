@@ -4,12 +4,12 @@ export const productUniverses = [
   {
     label: "Eau minérale",
     href: "/eau-minerale",
-    description: "Puisée à Boucotte Diembéring, de 330 ml à 10 L.",
+    description: "Puisée à Boucotte Diembéring, de 300 ml à 10 L.",
     image: "/assets/products/eau-1-5l.webp",
     imageAlt: "Bouteille La Casamançaise 1,5 L",
     links: [
-      { label: "330 ml", href: "/eau-minerale/330-ml" },
-      { label: "500 ml", href: "/eau-minerale/500-ml" },
+      { label: "300 ml", href: "/eau-minerale/300-ml" },
+      { label: "600 ml", href: "/eau-minerale/600-ml" },
       { label: "1 L", href: "/eau-minerale/1-l" },
       { label: "1,5 L", href: "/eau-minerale/1-5-l" },
       { label: "10 L", href: "/eau-minerale/10-l" },

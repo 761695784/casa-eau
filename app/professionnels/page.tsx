@@ -62,7 +62,7 @@ export default function Page() {
           <div>
             <h2 id="gamme-pro" className="t-display fs-2 max-w-[14ch]">Une gamme complète</h2>
             <p className="t-lead mt-5 max-w-[42ch] text-[1.1rem] text-ecume/85">
-              Eau minérale de 330 ml à 10 L, La Gazeuse en 750 ml, Casamançaise Le Jus en brique de 1 L et huit saveurs.
+              Eau minérale de 300 ml à 10 L, La Gazeuse en 750 ml, Casamançaise Le Jus en brique de 1 L et huit saveurs.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/professionnels/devenir-distributeur" className="btn btn-sun">Devenir distributeur</Link>

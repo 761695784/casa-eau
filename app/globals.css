@@ -284,8 +284,13 @@ header .link-stroke::after {
   .marquee-track { animation: none; }
 }
 
-/* La canopée du pied de page déborde au-dessus de la dernière section :
-   on lui réserve sa hauteur pour qu'elle ne recouvre jamais de contenu. */
-#contenu > :last-child {
-  padding-bottom: calc(clamp(64px, 10vh, 120px) + clamp(48px, 9vw, 130px));
+
+
+@keyframes wall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, calc(-50% - 6px), 0); }
+}
+@keyframes ticker {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }

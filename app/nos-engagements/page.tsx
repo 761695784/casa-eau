@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Leaf, HeartHandshake, Users, Landmark, Award } from "lucide-react";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { Leaf, HeartHandshake, Users, Landmark } from "lucide-react";
+import { EngagementsHero } from "@/components/news/EngagementsHero";
 import { NewsBrowser } from "@/components/news/NewsBrowser";
 import { Reveal } from "@/components/ui/Reveal";
 import { rseArticles, rseThemes } from "@/data/news";
@@ -23,13 +23,7 @@ const pillars = [
 export default function Page() {
   return (
     <>
-      <PageHeader
-        theme="dark"
-        title="Nos engagements"
-        intro="Une croissance inclusive et durable, ancrée en Casamance : les actions RSE de la SODECA, telles que publiées par l'entreprise."
-        crumbs={[{ label: "Nos engagements" }]}
-        image={{ src: "/assets/images/rse/don-dalal-jamm.webp", alt: "L'équipe SODECA en tee-shirts verts autour des dons pour l'hôpital Dalal Jamm" }}
-      />
+      <EngagementsHero />
 
       <section className="bg-menthe py-[clamp(72px,11vh,130px)] text-foret" data-nav-theme="light" aria-labelledby="piliers">
         <div className="shell">
@@ -47,18 +41,6 @@ export default function Page() {
               );
             })}
           </ul>
-        </div>
-      </section>
-
-      <section className="bg-foret text-ecume" data-nav-theme="dark" aria-labelledby="label-rse">
-        <div className="shell grid items-center gap-10 py-[clamp(64px,10vh,120px)] lg:grid-cols-[auto_1fr]">
-          <Award aria-hidden size={88} strokeWidth={1.2} className="text-soleil" />
-          <div>
-            <h2 id="label-rse" className="t-display fs-2 max-w-[20ch]">Label RSE CNP, niveau 2</h2>
-            <p className="t-lead mt-4 max-w-[56ch] text-[1.1rem] text-ecume/85">
-              Le 27 juin 2024, lors des Assises de l&apos;Entreprise à Dakar, le Conseil National du Patronat a distingué la gouvernance RSE de la SODECA.
-            </p>
-          </div>
         </div>
       </section>
 

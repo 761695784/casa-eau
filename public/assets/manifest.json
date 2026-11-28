@@ -696,5 +696,26 @@
     "bytes": 719924
    }
   }
+ },
+ "images/photos/eau-bolong.webp": {
+  "source": "public/assets/DSC08806-1.png (ajout Majeli Connect, 27/11/2026)",
+  "bytes": 62832,
+  "width": 1500,
+  "height": 843,
+  "note": "Les étiquettes visibles indiquent 300 ml et 600 ml pour les petits formats (voir docs/source-audit.md, C1/C2)"
+ },
+ "images/photos/eau-1-5l-feuillage.webp": {
+  "source": "public/assets/DSC08653-1.png (ajout Majeli Connect, 27/11/2026)",
+  "bytes": 59584,
+  "width": 1500,
+  "height": 843,
+  "note": ""
+ },
+ "images/photos/eau-plage.webp": {
+  "source": "public/assets/DSC08492-Modifier-3.jpg (ajout Majeli Connect, 27/11/2026)",
+  "bytes": 31352,
+  "width": 800,
+  "height": 684,
+  "note": "Les étiquettes visibles indiquent 300 ml et 600 ml pour les petits formats (voir docs/source-audit.md, C1/C2)"
  }
 }

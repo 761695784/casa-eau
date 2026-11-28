@@ -10,7 +10,7 @@
 | `/` | Accueil, scènes A01 → A11 | Maximal | 3 | ✅ Livrée |
 | `/nos-produits` | Vue d'ensemble des trois univers | Premium | 4 | ✅ Livrée |
 | `/eau-minerale` | Scènes E01 → E07 | Maximal | 4 | ✅ Livrée |
-| `/eau-minerale/[slug]` | 330 ml, 500 ml, 1 L, 1,5 L, 10 L | Fiche | 4 | ✅ Livrée |
+| `/eau-minerale/[slug]` | 300 ml, 600 ml, 1 L, 1,5 L, 10 L | Fiche | 4 | ✅ Livrée |
 | `/eau-gazeuse` | Scènes G01 → G05 | Maximal | 4 | ✅ Livrée |
 | `/le-jus` | Scènes J01 → J09 | Maximal | 4 | ✅ Livrée |
 | `/le-jus/[slug]` | 8 saveurs | Fiche | 4 | ✅ Livrée |
@@ -29,7 +29,7 @@
 | `/mentions-legales`, `/politique-de-confidentialite` | Légal | Sobre | 5 | ✅ Livrée |
 | `/not-found` | 404 de marque | Sobre | 3 | ✅ Livrée |
 
-330 ml et 500 ml : contenances des étiquettes et films officiels (le site actuel indique 300 et 600 ml, voir C1/C2).
+300 ml et 600 ml, comme le site officiel et les étiquettes des photos produit (voir C1/C2).
 
 Ajouts issus de l'audit : `/groupe/la-voix-de-leau` (page existante non référencée dans le menu actuel) et la séparation Actualités (chroniques) / Nos engagements (RSE), qui reprend les deux catégories WordPress.
 
@@ -62,6 +62,6 @@ Chaque donnée porte sa source (`sourceUrl`). Le passage à un CMS (Sanity, Stra
 ## 6. Composants par univers
 - `components/home/` — scènes A01 → A11 de l'accueil.
 - `components/products/` — `EauHero`, `FiltrationScene`, `GazeuseHero`, `BottleShowcase` (bouteille 3D pilotée au scroll), `JusHero`, `BrickShowcase` (brique 3D), `FlavourExplorer`, `PourSequence` (séquence J07), `OtherUniverses`.
-- `components/three/` — `Product3D` (chargement, replis), `ProductStage` (scène R3F), `ProductModels` (géométries issues des détourages).
+- `components/three/` — `Product3D` (un produit, chargement, replis), `ProductStage` (scène R3F), `ProductModels` (géométries issues des détourages), `BrickCarousel3D` / `BrickCarouselStage` (plusieurs briques : carrousel piloté au scroll ou éventail).
 - `components/news/` — `NewsBrowser` (recherche, filtres, année, pagination, article à la une), `ArticleView`.
 - `components/groupe/Timeline`, `components/media/Gallery`, `components/forms/DemoForm`, `components/ui/` (PageHeader, Breadcrumbs, Reveal, SectionTitle, DemoBadge, LegalPage).

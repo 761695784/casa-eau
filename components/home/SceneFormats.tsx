@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
@@ -150,7 +151,16 @@ export function SceneFormats({ inUniverse = false }: { inUniverse?: boolean }) {
                     visibility: f.slug === active || f.slug === previous ? "visible" : "hidden",
                   }}
                 >
-                  {reduced ? (
+                  {!f.video ? (
+                    // Formats sans film officiel juste : photo de la marque, lent zoom quand le format est choisi.
+                    <Image
+                      src={f.image!}
+                      alt={`${f.name} — ${f.tagline}, photo de la marque`}
+                      fill
+                      sizes="(min-width: 1024px) 640px, 92vw"
+                      className={`object-cover transition-transform ease-out ${f.slug === active && !reduced ? "scale-110 duration-[9000ms]" : "scale-100 duration-700"}`}
+                    />
+                  ) : reduced ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={f.poster} alt={`${f.name} — ${f.tagline}`} className="h-full w-full object-cover" />
                   ) : (

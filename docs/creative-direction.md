@@ -108,7 +108,7 @@ Le trait jaune qui traverse les films de la marque (1 L, 1,5 L, 10 L) et les vis
 | Grille de cards SaaS | Formats en **jauge verticale** ; saveurs en **plateau coloré** ; engagements en **collage éditorial** de photos réelles |
 | Sur-titres en capitales espacées au-dessus de chaque titre | Supprimés. Seule la frise SODECA est numérotée, car c'est une vraie chronologie |
 | Apparition fondu + glissement identique à chaque section | Une orchestration d'ouverture, trois scènes pilotées au scroll, interactions déclenchées par l'utilisateur ; le reste est statique |
-| 3D décorative | Révisé le 27/11/2026 à la demande de Majeli Connect : la 3D est construite **uniquement à partir des vrais détourages** (révolution de la silhouette mesurée, photo projetée telle quelle ; brique = photo officielle sur un volume), avec une rotation limitée pour que l'étiquette reste celle de la photo. Utilisée en A01, A04, E01, G02, J02 et sur les fiches Le Jus, jamais comme décor |
+| 3D décorative | Révisé le 27/11/2026 à la demande de Majeli Connect : la 3D est construite **uniquement à partir des vrais détourages** (révolution de la silhouette mesurée, photo projetée telle quelle ; brique = photo officielle sur un volume), avec une rotation limitée pour que l'étiquette reste celle de la photo. Utilisée en A01, A04, A05 (carrousel des six briques), E01, G02, J01 (éventail), J02 et sur les fiches Le Jus |
 
 ## 5. Système d'animation
 

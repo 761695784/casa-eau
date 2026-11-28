@@ -14,7 +14,7 @@ const items: Item[] = [
   { kind: "image", src: "/assets/images/casamance/palmier-jaune.webp", alt: "Une femme en robe jaune appuyée sur un palmier penché au-dessus du bolong", w: 2000, h: 841, frame: "lg:h-[48svh] lg:self-start lg:mt-[6svh]" },
   { kind: "image", src: "/assets/images/casamance/regard.webp", alt: "Portrait d'une femme drapée de bleu, regard vers l'horizon", w: 1300, h: 676, frame: "lg:h-[40svh] lg:self-end lg:mb-[4svh]" },
   { kind: "text", title: "Un jardin luxuriant", text: "La Casamance, jardin luxuriant du Sénégal. C'est ici, à Boucotte Diembéring, que l'eau est puisée et mise en bouteille." },
-  { kind: "image", src: "/assets/images/casamance/champs.webp", alt: "Cultivateurs en pantalon vert, outils sur l'épaule, dans un champ sous un rônier", w: 1300, h: 676, frame: "lg:h-[58svh] lg:self-center" },
+  { kind: "image", src: "/assets/images/casamance/lumiere.webp", alt: "Une jeune femme, les yeux mi-clos, dans la lumière du soir", w: 2000, h: 842, frame: "lg:h-[58svh] lg:self-center" },
   { kind: "image", src: "/assets/images/casamance/fromager.webp", alt: "Une femme en robe rouge assise sur les racines d'un fromager", w: 1300, h: 676, frame: "lg:h-[42svh] lg:self-start lg:mt-[10svh]" },
   { kind: "text", title: "Un retour aux racines", text: "Plus qu'une eau : la promesse d'un retour aux racines africaines." },
   { kind: "image", src: "/assets/images/casamance/case.webp", alt: "Une personne en vert lève les mains vers le ciel devant une case au toit de chaume", w: 1300, h: 676, frame: "lg:h-[56svh] lg:self-end" },
