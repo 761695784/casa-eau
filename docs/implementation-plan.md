@@ -146,3 +146,10 @@ Mesures après ces changements (même environnement) : Lighthouse mobile accueil
 ## 12. Troisième série de retours (27/11/2026)
 - **Pied de page** : la canopée de palmiers est désormais dans le flux (`components/layout/FooterCanopy.tsx`) et prend la couleur de la fin de chaque page ; elle ne recouvre plus la pagination des actualités ni « Suivre la Casamançaise ».
 - **Composition minérale (E04)** remplie d'après l'étiquette : huit éléments avec jauges proportionnelles et résidu sec mis en avant ; résumé sur chaque fiche format.
+
+## 13. Nouveau hero de l'accueil (28/11/2026)
+- **A01 « Au cœur de la source »** (`components/home/SceneAwakening.tsx` + `components/three/CausticBackdrop.tsx`) : fond vert forêt profond, on est sous l'eau de la source. Un shader plein écran dessine les caustiques (la lumière filtrée par la surface), des rais de soleil obliques, des bulles qui montent et s'écartent au passage du curseur, et un halo qui suit la souris.
+- Le mot **« Naturelle »** en lettres géantes (ecume), « comme j'aime. » en menthe, et devant, la vraie bouteille 1,5 L en 3D (`Product3D`) qui suit le regard.
+- **Ouverture** : la lumière se lève, les lettres sortent de l'eau une à une, la bouteille monte. **Scroll** : les lettres s'écartent, la bouteille avance et pivote, la lumière s'intensifie, puis voile vers A02.
+- **Aucun écran de chargement ni contenu bloquant** : tout le texte est rendu côté serveur et reste visible sans JavaScript. Sans WebGL ou en mouvement réduit : fond en dégradés et photo de la bouteille.
+- Une première version (« Au ras du bolong », avec écran de chargement) a été abandonnée : `HeroWaterStage.tsx` et `HeroPreloader.tsx` ne sont plus utilisés et peuvent être supprimés.

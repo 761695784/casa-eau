@@ -47,7 +47,7 @@ Fraîcheur, authenticité, fierté locale, confiance. Détails : `docs/creative-
 - Animer `transform`, `opacity`, `clip-path` uniquement. Pas de `transition: all`.
 - Images via `next/image` avec `sizes`. Vidéos `muted playsInline preload="none"` + poster, lecture à l'écran uniquement.
 - Séquences : 1re image immédiate, le reste au chargement différé ; variante mobile ; jamais toutes les séquences du site en même temps.
-- Canvas suspendus hors écran. WebGL seulement pour les produits réels (`Product3D`), chargé à la demande, `frameloop` coupé hors écran, ombre de contact calculée une fois.
+- Canvas suspendus hors écran. WebGL seulement pour les produits réels (`Product3D`), chargé à la demande, `frameloop` coupé hors écran, ombre de contact calculée une fois. Le fond du hero A01 (`CausticBackdrop`) est un shader procédural (caustiques, rais, bulles) : aucun produit, aucune image inventée. Jamais d'écran de chargement qui bloque la page.
 - Ne jamais annoncer un score de performance non mesuré.
 
 ## Responsive

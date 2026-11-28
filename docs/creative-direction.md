@@ -74,9 +74,10 @@ Une seule famille : **Bricolage Grotesque** (variable, OFL) — axes graisse 200
 A01  ┌──────────────────────────────────────┐
      │ logo                         ☰ pro  │
      │                                      │
-     │        [photo du bolong plein cadre] │
-     │   Naturelle comme j'aime (signature) │
-     │ Puisée au cœur…           ↓ explorer │
+     │  [fond : caustiques, rais, bulles]   │
+     │   NATU[bouteille 3D]RELLE            │
+     │                     comme j'aime.    │
+     │   Puisée au cœur…  produits  ↓ source│
      └──────────────────────────────────────┘
 A02  ┌───────────────┬──────────────────────┐
      │ Titre  ▒▒▒▒▒  │   [séquence 1 L]     │  (épinglé, scrub)
@@ -114,7 +115,7 @@ Le trait jaune qui traverse les films de la marque (1 L, 1,5 L, 10 L) et les vis
 
 | Type | Outil | Usage |
 |---|---|---|
-| Orchestration d'ouverture | GSAP timeline | A01 uniquement, < 2,4 s, interrompue dès le premier scroll |
+| Orchestration d'ouverture | GSAP timeline | A01 uniquement : la lumière se lève, les lettres sortent de l'eau, la bouteille monte ; aucun écran de chargement |
 | Scènes scrubbées | GSAP ScrollTrigger (`scrub: 0.6`, pin) | A02 séquence 1 L, A04 bascule de lumière, A05 éventail de saveurs |
 | Défilement doux | Lenis (`lerp 0.1`), synchronisé sur le ticker GSAP | Desktop ; désactivé en mouvement réduit |
 | Interactions | GSAP (tweens courts 0,5–0,7 s) + CSS | Sélecteur de formats, sélecteur de saveurs, menus |
