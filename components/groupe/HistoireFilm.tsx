@@ -4,9 +4,11 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
+import { voicesIntro } from "@/data/people";
 
 const FILM = {
-  src: "/assets/videos/presentation-casamancaise.mp4",
+  /** Même film que l'épisode d'ouverture de « La voix de l'eau », hébergé sur casamancaise.com. */
+  src: voicesIntro.video,
   poster: "/assets/images/photos/presentation-poster.webp",
   duration: "2 min 55",
 };
