@@ -17,6 +17,9 @@ export interface Voice {
  * « La voix de l'eau » : série de portraits vidéo publiée en décembre 2023 (compte à rebours jusqu'à Noël),
  * un collaborateur par jour. Ordre de la page officielle ; vidéos hébergées sur casamancaise.com.
  */
+/** Couverture de chaque vidéo : une image prise au début du film (fichiers dans /assets/images/voix/). */
+export const voicePoster = (video: string) => `/assets/images/voix/${video.split("/").pop()!.replace(/\.mp4$/, "")}.webp`;
+
 export const voicesIntro = {
   title: "Les vœux de l'équipe",
   line: "L'équipe de la SODECA présente ses vœux pour la nouvelle année et annonce la suite de l'histoire de la Casamançaise.",

@@ -7,6 +7,7 @@ import { OtherUniverses } from "@/components/products/OtherUniverses";
 import { SceneFormats } from "@/components/home/SceneFormats";
 import { Reveal } from "@/components/ui/Reveal";
 import { MineralComposition } from "@/components/products/MineralComposition";
+import { NdoxuReewmi } from "@/components/products/NdoxuReewmi";
 import { originFacts } from "@/data/company";
 import { qhseCommitments } from "@/data/people";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -73,6 +74,8 @@ export default function Page() {
           <MineralComposition />
         </div>
       </section>
+
+      <NdoxuReewmi />
 
       <SceneFormats inUniverse />
 

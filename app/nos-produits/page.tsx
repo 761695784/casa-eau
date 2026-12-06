@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { ProductsHero } from "@/components/products/ProductsHero";
 import { productUniverses } from "@/data/navigation";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -20,11 +20,7 @@ const looks = [
 export default function Page() {
   return (
     <>
-      <PageHeader
-        title="Nos produits"
-        intro="Trois univers nés en Casamance : l'eau minérale naturelle, La Gazeuse et Casamançaise Le Jus."
-        crumbs={[{ label: "Nos produits" }]}
-      />
+      <ProductsHero />
       {productUniverses.map((u, i) => {
         const l = looks[i];
         return (

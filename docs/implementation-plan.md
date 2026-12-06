@@ -159,3 +159,11 @@ Mesures après ces changements (même environnement) : Lighthouse mobile accueil
 - Écrans : connexion par rôle, tableau de bord, actualités (liste + éditeur en blocs), médiathèque, messages, produits, paramètres.
 - Effets visibles sur le site public pour le navigateur de démonstration : articles publiés / modifiés / supprimés, bandeau d'information, messages issus des formulaires.
 - « Accueil » ajouté dans la navigation.
+
+## 15. Ajouts du 6 décembre 2026
+
+- **Notre histoire** : section « Notre histoire, de la Terre à l'Eau » juste après l'en-tête (`components/groupe/HistoireFilm.tsx`) avec le film de présentation fourni (`presentation casamançaise.mp4`, 93,5 Mo → `public/assets/videos/presentation-casamancaise.mp4`, H.264 CRF 27, 20 Mo, chargé au clic). Affiche tirée du film (0:56). Le même film est l'épisode d'ouverture de « La voix de l'eau ».
+- **La voix de l'eau** : chaque vidéo a sa couverture, une image prise au début du film (0,7 s ; 4 à 12 s quand le début ne montrait pas le visage). 25 fichiers `public/assets/images/voix/<nom-du-mp4>.webp`, helper `voicePoster()` dans `data/people.ts`. Utilisées sur les cartes, la liste « À suivre », le lecteur et l'attribut `poster` de la vidéo.
+- **Ndoxu Reewmi** (`components/products/NdoxuReewmi.tsx`, page Eau minérale, avant les formats) : visuel `dundu-rewmi.png` recomposé en scène. Car rapide détouré (rembg), éclaboussure jaune extraite par couleur, carte du Sénégal redessinée en SVG (Natural Earth, domaine public, `data/senegal-map.ts`), titre en texte réel. La carte se trace, des routes partent de la source, le car entre en scène puis vibre au ralenti. Traduction « L'eau du pays » à faire valider.
+- **Nos produits** : nouvel en-tête `components/products/ProductsHero.tsx` — toute la gamme sur une même scène, à l'échelle : 7 briques Le Jus 1 L, 7 mini-briques, eau 300 ml/600 ml, 1 L, 1,5 L, 10 L, La Gazeuse. Détourages ajoutés dans `public/assets/products/stage/` (1 L, petits formats et Bissap-Menthe détourés avec rembg ; mini-briques découpées dans `gamme-jus.webp`). Survol d'une famille, profondeur au pointeur, écartement au défilement ; sur mobile la scène se parcourt du doigt, centrée sur l'eau.
+- Contrôles : lint, types, build OK ; captures 1440×900, 1280×720 et 390×844 ; 0 erreur console ; 0 débordement horizontal ; film lu au clic (readyState 4).

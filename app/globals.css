@@ -384,3 +384,31 @@ header .link-stroke::after {
 @media (prefers-reduced-motion: reduce) {
   .sf-drop, .sf-step, .sf-photo { animation: none; }
 }
+
+/* Eau minérale : campagne Ndoxu Reewmi (car rapide) */
+@keyframes nr-bump { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-2.5px) rotate(-0.5deg); } }
+.nr-bump { animation: nr-bump 0.46s ease-in-out infinite alternate; transform-origin: 30% 95%; }
+.nr-bump-fast { animation-duration: 0.18s; }
+@keyframes nr-road { to { stroke-dashoffset: 112; } }
+.nr-road-move { animation: nr-road 0.35s linear infinite; }
+@keyframes nr-pulse { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(1.8); opacity: 0; } }
+.nr-pulse { animation: nr-pulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .nr-bump, .nr-road-move, .nr-pulse { animation: none; }
+}
+
+/* Notre histoire : film de présentation */
+@keyframes hf-ring { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.6); opacity: 0; } }
+.hf-ring { animation: hf-ring 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hf-ring { animation: none; } }
+
+/* Nos produits : la gamme sur scène */
+@keyframes ph-float { from { transform: translateY(0); } to { transform: translateY(-1.6%); } }
+.ph-float { animation: ph-float 3.2s ease-in-out infinite alternate; }
+@keyframes ph-bubble {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-260px) scale(1); opacity: 0; }
+}
+.ph-bubble { animation: ph-bubble 4s ease-in infinite; }
+@media (prefers-reduced-motion: reduce) { .ph-float, .ph-bubble { animation: none; } .ph-bubble { opacity: 0; } }

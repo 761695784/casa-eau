@@ -1,22 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Repeat } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { voices, voicesIntro, type VoiceTeam } from "@/data/people";
+import { voicePoster, voices, voicesIntro, type VoiceTeam } from "@/data/people";
 
 type Episode = { name: string; role: string; line: string; video: string; team?: VoiceTeam };
 const episodes: Episode[] = [{ name: voicesIntro.title, role: "La SODECA", line: voicesIntro.line, video: voicesIntro.video }, ...voices];
 const teams: ("Tous" | VoiceTeam)[] = ["Tous", "Sur le terrain", "Logistique et production", "Qualité et technique", "Fonctions support"];
-const tones = ["bg-casa text-ecume", "bg-soleil text-foret", "bg-foret text-ecume", "bg-ciel text-foret", "bg-[#0b5a2e] text-ecume", "bg-menthe text-foret"];
-const initials = (n: string) =>
-  n
-    .split(/\s+/)
-    .filter((w) => /^[A-ZÀ-Ý]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("");
 
 /** Barres d'onde sonore : hauteurs fixes (pas de hasard au rendu), animées en CSS. */
 function Waveform({ bars = 72, className = "" }: { bars?: number; className?: string }) {
@@ -114,6 +107,7 @@ export function VoixDeLeau() {
                 key={ep.video}
                 ref={video}
                 src={ep.video}
+                poster={voicePoster(ep.video)}
                 controls
                 playsInline
                 preload="auto"
@@ -125,8 +119,9 @@ export function VoixDeLeau() {
               </video>
             ) : (
               <button type="button" onClick={() => go(index)} className="group absolute inset-0 flex flex-col justify-between p-7 text-left" aria-label={`Lire : ${ep.name}`}>
-                <span aria-hidden className="absolute inset-0 bg-[url('/assets/images/textures/palmes.webp')] bg-[length:70%] bg-right-top bg-no-repeat opacity-10" />
-                <Waveform className="absolute inset-x-6 bottom-[28%] h-[26%] text-casa/50" bars={48} />
+                <Image key={ep.video} src={voicePoster(ep.video)} alt="" fill sizes="(min-width: 1024px) 520px, 90vw" className="vw-cover object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
+                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(1,10,5,0.55)_0%,rgba(1,10,5,0.05)_35%,rgba(1,10,5,0.15)_60%,rgba(1,10,5,0.85)_100%)]" />
+                <Waveform className="absolute inset-x-6 bottom-[24%] h-[14%] text-soleil/55" bars={48} />
                 <span className="relative text-[0.95rem] text-ecume/60">Épisode {index + 1} / {episodes.length}</span>
                 <span className="relative grid place-items-center">
                   <span className="grid size-24 place-items-center rounded-full bg-soleil text-foret shadow-[0_0_0_14px_rgba(255,198,0,0.15)] transition-transform duration-300 group-hover:scale-110">
@@ -187,7 +182,7 @@ export function VoixDeLeau() {
                 return (
                   <li key={n.video}>
                     <button type="button" onClick={() => go((index + k) % episodes.length)} className="group flex w-full items-center gap-4 rounded-2xl px-3 py-2 text-left hover:bg-ecume/6">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-casa font-bold">{initials(n.name) || "S"}</span>
+                      <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-casa"><Image src={voicePoster(n.video)} alt="" fill sizes="48px" className="object-cover object-[50%_35%]" /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold">{n.name}</span>
                         <span className="block truncate text-[0.88rem] text-ecume/60">{n.role}</span>
@@ -229,12 +224,17 @@ export function VoixDeLeau() {
                   <button
                     type="button"
                     onClick={() => select(e.i)}
-                    className={`group relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden rounded-[22px_34px_24px_30px] p-5 text-left transition-transform duration-300 hover:-translate-y-1 ${tones[e.i % tones.length]} ${active ? "ring-4 ring-soleil ring-offset-2 ring-offset-ecume" : ""}`}
+                    className={`group relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden rounded-[22px_34px_24px_30px] p-5 text-left text-ecume transition-transform duration-300 hover:-translate-y-1 bg-foret-900 ${active ? "ring-4 ring-soleil ring-offset-2 ring-offset-ecume" : ""}`}
                     aria-label={`Lire le portrait de ${e.name}, ${e.role}`}
                   >
-                    <span aria-hidden className="t-display pointer-events-none absolute -bottom-[6%] -right-[4%] text-[clamp(5rem,9vw,8rem)] leading-none opacity-[0.12] transition-transform duration-500 group-hover:scale-110">
-                      {initials(e.name) || "S"}
-                    </span>
+                    <Image
+                      src={voicePoster(e.video)}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 19vw, (min-width: 768px) 30vw, 46vw"
+                      className="object-cover object-[50%_40%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+                    />
+                    <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(1,10,5,0.55)_0%,rgba(1,10,5,0)_28%,rgba(1,10,5,0)_48%,rgba(1,10,5,0.88)_100%)] transition-opacity duration-500 group-hover:opacity-80" />
                     <span className="relative flex items-center justify-between text-[0.85rem] opacity-80">
                       <span>{String(e.i + 1).padStart(2, "0")}</span>
                       {active && playing ? (
@@ -242,7 +242,7 @@ export function VoixDeLeau() {
                           <span className="vw-live size-2 rounded-full bg-soleil" /> En lecture
                         </span>
                       ) : (
-                        <span className="grid size-9 place-items-center rounded-full bg-current/12 transition-colors group-hover:bg-foret-900 group-hover:text-soleil">
+                        <span className="grid size-10 place-items-center rounded-full bg-soleil text-foret shadow-[0_6px_20px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:scale-110">
                           <Play aria-hidden size={15} fill="currentColor" />
                         </span>
                       )}
